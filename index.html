@@ -211,6 +211,7 @@
   .tag.ochre{color:var(--gold);border-color:var(--gold)}
   .tag.star{color:var(--gold);background:transparent;border:1.3px solid var(--gold)}
   .tag.skip{color:var(--muted);border-color:var(--muted)}
+  .card p.addr{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--sea);margin:2px 0 7px;line-height:1.4}
   .dist{font-size:12.5px;color:var(--muted);font-weight:400}
 
   .grid{display:grid;gap:12px}
@@ -487,7 +488,7 @@
           <p data-it="Uscite di casa e andate verso nord lungo le scogliere: Cala del Aceite, le calette di Roche, il faro di Roche. Circa 6 km a tratta, facile. Alcune calette si collegano solo con la bassa marea, controllate le maree.">Out of the door and north along the cliffs: Cala del Aceite, the Roche coves, the Faro de Roche lighthouse. About 6 km one way, easy. Some coves only connect at low tide, so check the tides.</p>
         </div>
         <div class="card">
-          <h4>Castilnovo <span class="dist">from the door</span></h4>
+          <h4>Castilnovo <span class="dist">from the door, heading south</span></h4>
           <p data-it="Verso sud: la spiaggia selvaggia di Castilnovo con la sua torre, fino a El Palmar. Chilometri di sabbia piatta e compatta con la bassa marea, perfetta per correre.">South instead: the wild Castilnovo beach and its watchtower, all the way toward El Palmar. Kilometres of flat, hard sand at low tide, made for running.</p>
         </div>
         <div class="card">
@@ -503,7 +504,8 @@
       <h3 class="group" data-it="Yoga">Yoga</h3>
       <div class="grid two">
         <div class="card">
-          <h4>La Casa del Yoga <span class="dist">Conil, 10 min walk</span></h4>
+          <h4>La Casa del Yoga <span class="dist">Conil, 15 min walk</span></h4>
+          <p class="addr" data-it="📍 C. Laguna 16 · lezione singola circa 15 € · lezioni in spiaggia nel weekend">📍 C. Laguna 16 · drop-in around €15 · beach classes at weekends</p>
           <p data-it="Lo studio più apprezzato del paese, in Calle Laguna. Vinyasa dinamico e Rocket yoga, anche sessioni in spiaggia. Chiedete se fanno lezioni singole o una sessione privata per il gruppo nella settimana di Capodanno.">The best-reviewed studio in town, on Calle Laguna. Dynamic vinyasa and Rocket yoga, plus sessions on the beach. Ask whether they take drop-ins, or book a private session for the group over New Year week.</p>
         </div>
         <div class="card">
@@ -531,7 +533,7 @@
     <div class="page-head">
       <p class="kicker">🍽️ Restaurants</p>
       <h2 data-it="Dove mangiare">Where to eat</h2>
-      <p class="lede" data-it="Conil vive di tonno rosso di almadraba, e le serate migliori sono a dieci minuti a piedi. Prenotate adesso, mai per il 31 o il 1° gennaio, e telefonate: gli orari invernali cambiano.">Conil lives on almadraba red tuna, and the best nights are a ten-minute walk away. Book now, never for 31 December or 1 January, and phone first: winter hours shift.</p>
+      <p class="lede" data-it="Conil vive di tonno rosso di almadraba, e le serate migliori sono a un quarto d'ora a piedi. Giorni di chiusura da Google Maps: d'inverno possono cambiare. Prenotate adesso, mai per il 31 o il 1° gennaio, e telefonate: gli orari invernali cambiano.">Conil lives on almadraba red tuna, and the best nights are a 15-minute walk away. Closing days are from Google Maps; winter hours can differ. Book now, never for 31 December or 1 January, and phone first: winter hours shift.</p>
     </div>
     <section class="content">
 
@@ -539,38 +541,46 @@
       <div class="grid two">
         <div class="card">
           <h4>Francisco La Fontanilla <span class="dist">on the beach</span> <span class="tag">tuna</span></h4>
+          <p class="addr" data-it="📍 C. El Roqueo, spiaggia della Fontanilla · 2 min a piedi · chiuso il martedì">📍 C. El Roqueo, Fontanilla beach · 2 min walk · closed Tue</p>
           <p data-it="Terrazza sulla spiaggia, pesce classico e piatti più moderni. Il tonno rosso selvaggio in tartare, tataki o sashimi è il motivo per venire. La cena speciale senza prendere l'auto.">Beachfront terrace, classic seafood alongside more modern plates. Wild red tuna as tartare, tataki or sashimi is the reason to come. The special dinner that needs no car.</p>
         </div>
         <div class="card">
           <h4>Restaurante La Fontanilla <span class="dist">on the beach</span> <span class="tag ochre">classic</span></h4>
+          <p class="addr" data-it="📍 Avenida de la Playa, spiaggia della Fontanilla · 2 min a piedi · chiuso il mercoledì">📍 Avenida de la Playa, Fontanilla beach · 2 min walk · closed Wed</p>
           <p data-it="Sulla sabbia da oltre cinquant'anni, stessa famiglia del precedente. Pesce locale, la specialità è l'urta a la Fontanilla. Vecchia scuola, nel senso buono.">On the sand for over fifty years, same family as the one above. Local fish, house speciality urta a la Fontanilla. Old school in the good sense.</p>
         </div>
         <div class="card">
-          <h4>Feduchy Playa &amp; Feduchy Lounge <span class="dist">beach / town</span> <span class="tag">hip</span></h4>
-          <p data-it="Il chiringuito sulla Fontanilla fa riso e tonno marinato con vista tramonto. La versione Lounge in paese fa tapas gourmet moderne, tipo tataki di tonno con salse esotiche. Per il gruppo, il Lounge in inverno è la scommessa più sicura.">The chiringuito on Fontanilla does rice dishes and marinated tuna with a sunset view. The Lounge in town does modern gourmet tapas, tuna tataki with exotic sauces. In winter, the Lounge is the safer bet for the group.</p>
+          <h4>Feduchy Playa &amp; Feduchy Conil <span class="dist">beach / town</span> <span class="tag">hip</span></h4>
+          <p class="addr" data-it="📍 Spiaggia: Fontanilla, 3 min a piedi · Paese: C. Pascual Junquera 2, 15 min a piedi, chiuso il mercoledì">📍 Beach: Fontanilla, 3 min walk · Town: C. Pascual Junquera 2, 15 min walk, closed Wed</p>
+          <p data-it="Il chiringuito sulla Fontanilla fa riso e tonno marinato con vista tramonto. La sede in paese, Feduchy Conil, fa tapas gourmet moderne, tipo tataki di tonno con salse esotiche. In inverno, per il gruppo, la sede in paese è la scommessa più sicura.">The chiringuito on Fontanilla does rice dishes and marinated tuna with a sunset view. Feduchy Conil, the town branch, does modern gourmet tapas, tuna tataki with exotic sauces. In winter, the town branch is the safer bet for the group.</p>
         </div>
       </div>
 
-      <h3 class="group" data-it="In paese — 10 minuti a piedi">In town — 10 minutes on foot</h3>
+      <h3 class="group" data-it="In paese — 15-20 minuti a piedi">In town — 15 to 20 minutes on foot</h3>
       <div class="grid two">
         <div class="card">
           <h4>Séptimo Arte <span class="dist">gastrobar</span> <span class="tag">hip</span></h4>
+          <p class="addr" data-it="📍 Calle San Sebastián · 15 min a piedi · chiuso il mercoledì">📍 Calle San Sebastián · 15 min walk · closed Wed</p>
           <p data-it="Gastrobar a tema cinema: tapas creative di cucina d'autore, cocktail d'autore, buona carta dei vini, ambiente intimo. Il posto più da trentacinquenni del paese.">Cinema-themed gastrobar: creative chef's tapas, signature cocktails, a good wine list, an intimate room. The most 35-year-old-friendly spot in town.</p>
         </div>
         <div class="card">
-          <h4>Los Hermanitos <span class="dist">gastrobar</span> <span class="tag">hip</span></h4>
+          <h4>Los Hermanitos <span class="dist">tapas bar</span> <span class="tag">hip</span></h4>
+          <p class="addr" data-it="📍 C. Román Ruiz, a nord-est del centro · 20 min a piedi · chiuso il lunedì">📍 C. Román Ruiz, north-east of the centre · 20 min walk · closed Mon</p>
           <p data-it="Gastrobar moderno: cucina gaditana tradizionale con influenze contemporanee, tapas creative e drink fatti bene. Tanto movimento la sera.">Modern gastrobar mixing Cádiz tradition with contemporary touches. Creative tapas, properly made drinks, lively at night.</p>
         </div>
         <div class="card">
           <h4>Cooking Almadraba <span class="dist">Conil</span></h4>
+          <p class="addr" data-it="📍 Plaza Blas Infante · 12 min a piedi · chiuso lunedì e martedì · caro">📍 Plaza Blas Infante · 12 min walk · closed Mon–Tue · pricey</p>
           <p data-it="Lo chef Mauro Barreiro, dal 2018, rilegge pesce e carne tradizionali in chiave moderna, con il tonno rosso di almadraba al centro.">Chef Mauro Barreiro has been reworking traditional seafood and meat with a modern twist since 2018, with almadraba red tuna at the centre.</p>
         </div>
         <div class="card">
           <h4>Blanco y Verde <span class="dist">Conil centre</span></h4>
+          <p class="addr" data-it="📍 C. Rosa de los Vientos 14 · 15 min a piedi · ristorante con patio in un piccolo hotel">📍 C. Rosa de los Vientos 14 · 15 min walk · patio restaurant in a small hotel</p>
           <p data-it="Vino locale, pesce e carne alla brace. Una cena solida senza sorprese negative.">Local wine, seafood and grilled meat. A solid dinner with no bad surprises.</p>
         </div>
         <div class="card">
           <h4>Bar Los Hermanos <span class="dist">old town</span> <span class="tag ochre">local</span></h4>
+          <p class="addr" data-it="📍 C. la Virgen 2 · 15 min a piedi · chiuso la domenica · si mangia in piedi, mettete in conto la fila">📍 C. la Virgen 2 · 15 min walk · closed Sun · standing only, expect a queue</p>
           <p data-it="Il classico: fritture di pesce, chocos, boquerones, prezzi onesti, bancone pieno di gente del posto. Per il pranzo veloce.">The classic: fried fish, chocos, boquerones, honest prices, a counter full of locals. Lunch done fast.</p>
         </div>
       </div>
@@ -643,27 +653,32 @@
         </div>
         <div class="card">
           <h4>Oasis Playa <span class="dist">Fontanilla</span></h4>
+          <p class="addr" data-it="📍 Spiaggia della Fontanilla · 1 min a piedi · chiuso il giovedì">📍 Fontanilla beach · 1 min walk · closed Thu</p>
           <p data-it="Bar e grill con vista sul tramonto, il sundowner a due passi. Verificate che sia aperto in inverno.">Bar and grill with a sunset view, the sundowner two steps away. Confirm it is open in winter.</p>
         </div>
       </div>
 
-      <h3 class="group" data-it="Centro storico — 10 minuti a piedi">Old town — 10 minutes on foot</h3>
+      <h3 class="group" data-it="Centro storico — circa 15 minuti a piedi">Old town — about 15 minutes on foot</h3>
       <div class="grid two">
         <div class="card">
           <h4>La Tertulia <span class="dist">old town</span> <span class="tag">our crowd</span></h4>
+          <p class="addr" data-it="📍 C. General Gabino Aranda 12 · 15 min a piedi · dalle 19:00">📍 C. General Gabino Aranda 12 · 15 min walk · from 19:00</p>
           <p data-it="Una casa storica trasformata in bar, patii pieni di piante, cocktail e gin tonic, un tavolo da biliardo. Il pubblico tipico ha 30-45 anni. Arrivate presto se volete il biliardo.">A historic house turned bar, plant-filled patios, cocktails and G&amp;Ts, a pool table. The typical crowd is 30 to 45. Go early if you want the pool table.</p>
         </div>
         <div class="card">
           <h4>Palo Palo <span class="dist">Plaza de España</span></h4>
+          <p class="addr" data-it="📍 Plaza de España 5 · 15 min a piedi · dalle 16:00">📍 Plaza de España 5 · 15 min walk · from 16:00</p>
           <p data-it="Tavoli alti di legno sulla piazza principale, birra fredda, musica dal vivo la sera.">High wooden tables on the main square, cold beer, live music in the evening.</p>
         </div>
         <div class="card">
-          <h4>El Tren <span class="dist">old town</span></h4>
-          <p data-it="Un classico del centro: cocktail vari, serate a tema e DJ set. Per quando la sera vuole continuare.">An old-town classic: a broad cocktail list, themed nights and DJ sets. For when the evening wants to keep going.</p>
+          <h4>El Carruaje <span class="dist">old town</span> <span class="tag">live music</span></h4>
+          <p class="addr" data-it="📍 C. Cádiz 4 · 15 min a piedi">📍 C. Cádiz 4 · 15 min walk</p>
+          <p data-it="Cortile andaluso, musica spagnola dal vivo e poi DJ, con tutto il locale che canta. Rumoroso e divertente. Qui si beve, per mangiare andate altrove.">Andalusian courtyard, live Spanish music then a DJ, with the whole place singing along. Loud and fun. Come to drink, eat elsewhere.</p>
         </div>
         <div class="card">
-          <h4>La Luna <span class="dist">old town</span></h4>
-          <p data-it="Terrazza con vista sul mare e sul centro storico.">A terrace looking out over the sea and the old town.</p>
+          <h4>El Duende <span class="dist">old town</span></h4>
+          <p class="addr" data-it="📍 C. José Tomás Borrego 11 · 15 min a piedi · mer–sab dalle 22:00">📍 C. José Tomás Borrego 11 · 15 min walk · Wed–Sat from 22:00</p>
+          <p data-it="Playlist anni 80 e 90 e musica dal vivo, un bar da dopocena più che una discoteca.">80s and 90s playlist plus live music, an after-dinner bar rather than a club.</p>
         </div>
         <div class="card">
           <h4>Séptimo Arte &amp; Los Hermanitos <span class="dist">gastrobars</span></h4>
@@ -705,7 +720,7 @@
     <section class="content">
       <div class="grid two">
         <div class="card">
-          <h4>Conil old town <span class="dist">10 min walk</span> <span class="tag">doorstep</span></h4>
+          <h4>Conil old town <span class="dist">15 min walk</span> <span class="tag">doorstep</span></h4>
           <p data-it="Arco de la Villa del 1502, Plaza de España, Torre de Guzmán, il mercato d'arte e artigianato nel vecchio mercato. Niente catene: negozietti con conserve di tonno di almadraba, vini gaditani, ceramiche dipinte a mano.">The 1502 Arco de la Villa gate, Plaza de España, the Torre de Guzmán, the art and craft market in the old food hall. No chains: small shops with almadraba tuna conserves, Cádiz wines, hand-painted ceramics.</p>
         </div>
         <div class="card">
