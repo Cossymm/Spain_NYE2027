@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conil &amp; Cádiz, New Year 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#f7e6c3;
+    --surface:#fffaef;
+    --ink:#28180f;
+    --muted:#7d6a4c;
+    --line:#e2c78e;
+    --terracotta:#e2481b;
+    --terracotta-soft:#fbddc3;
+    --sea:#0e8f92;
+    --sea-soft:#d2eeec;
+    --ochre:#f2a71e;
+    --ochre-soft:#fbe6bb;
+    --pink:#e0417c;
+    --pink-soft:#fadbe7;
+    --gold:#c9860f;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --white:#1c130d;
+      --surface:#241a11;
+      --ink:#f9ecd6;
+      --muted:#c5a97f;
+      --line:#4b3521;
+      --terracotta:#ff7040;
+      --terracotta-soft:#48230f;
+      --sea:#40cbd0;
+      --sea-soft:#153436;
+      --ochre:#ffc84a;
+      --ochre-soft:#3a2a0a;
+      --pink:#ff72ab;
+      --pink-soft:#3c1c2a;
+      --gold:#f0c15c;
+    }
+  }
+  :root[data-theme="dark"]{
+    --white:#1c130d;
+    --surface:#241a11;
+    --ink:#f9ecd6;
+    --muted:#c5a97f;
+    --line:#4b3521;
+    --terracotta:#ff7040;
+    --terracotta-soft:#48230f;
+    --sea:#40cbd0;
+    --sea-soft:#153436;
+    --ochre:#ffc84a;
+    --ochre-soft:#3a2a0a;
+    --pink:#ff72ab;
+    --pink-soft:#3c1c2a;
+    --gold:#f0c15c;
+  }
+  *,*::before,*::after{box-sizing:inherit}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  .pad{padding:0 18px 72px}
+
+  /* azulejo strip — the recurring Andalusian tile motif */
+  .azulejo{
+    height:10px;width:100%;
+    background:repeating-linear-gradient(45deg,
+      var(--sea) 0 10px, var(--ochre) 10px 20px,
+      var(--terracotta) 20px 30px, var(--pink) 30px 40px);
+  }
+  /* scalloped postcard edge, under the hero only */
+  .scallop{
+    height:16px;width:100%;
+    background:
+      radial-gradient(circle at 10px 0, transparent 11px, var(--white) 11.5px) 0 0/20px 16px,
+      var(--surface);
+  }
+
+  /* ---------- hero art ---------- */
+  .hero-art{width:100%;height:auto;display:block}
+  .hero-wrap{position:relative;background:radial-gradient(circle at 82% 8%,var(--ochre-soft),var(--sea-soft) 55%,var(--white) 85%)}
+  .fill-sea{fill:var(--sea)}
+  .fill-sea2{fill:var(--sea);opacity:.55}
+  .fill-ochre{fill:var(--ochre)}
+  .fill-terracotta{fill:var(--terracotta)}
+  .fill-pink{fill:var(--pink)}
+  .fill-white{fill:var(--surface)}
+  .fill-line{fill:var(--line)}
+
+  header.hero{padding:22px 18px 22px;position:relative}
+  .kicker{
+    display:inline-block;
+    font-family:"Space Mono",monospace;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--terracotta);font-weight:700;margin:0 0 12px;
+    border:1.5px dashed var(--terracotta);border-radius:4px;
+    padding:4px 10px;background:var(--surface)
+  }
+  h1{
+    font-family:"Bebas Neue",Georgia,sans-serif;
+    font-weight:400;text-transform:uppercase;
+    font-size:clamp(46px,14vw,80px);
+    line-height:.92;margin:0 0 14px;letter-spacing:.01em;
+    text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--sea);
+  }
+  .sub{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:52ch;font-weight:500}
+  .facts{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    background:var(--surface);border:1.5px solid var(--ink);
+    border-radius:999px;padding:6px 13px;font-size:13px;color:var(--ink);font-weight:600
+  }
+
+  .note{
+    background:var(--terracotta-soft);border:1.5px solid var(--terracotta);
+    border-radius:4px 14px 14px 4px;border-left-width:5px;
+    padding:14px 16px;margin:18px 0;font-size:14.5px
+  }
+  .note strong{
+    display:block;margin-bottom:3px;font-family:"Bebas Neue",sans-serif;
+    letter-spacing:.03em;font-size:16px;text-transform:uppercase
+  }
+
+  /* ---------- category tiles (landing) ---------- */
+  h2.section-title{
+    font-family:"Bebas Neue",sans-serif;font-size:20px;font-weight:400;
+    text-transform:uppercase;letter-spacing:.06em;color:var(--ink);
+    margin:36px 0 14px
+  }
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;margin:0;padding:0}
+  .tile{
+    display:block;text-decoration:none;color:var(--ink);
+    background:var(--surface);border:2px solid var(--ink);border-radius:14px;
+    padding:16px 14px 15px;position:relative;
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .tile.c-terracotta{box-shadow:5px 5px 0 var(--terracotta)}
+  .tile.c-sea{box-shadow:5px 5px 0 var(--sea)}
+  .tile.c-ochre{box-shadow:5px 5px 0 var(--ochre)}
+  .tile.c-pink{box-shadow:5px 5px 0 var(--pink)}
+  .tile:active{transform:translate(4px,4px);box-shadow:0 0 0 transparent}
+  .tile-ic{font-size:26px;display:block;margin-bottom:10px}
+  .tile-t{
+    font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:22px;
+    display:block;margin-bottom:3px;letter-spacing:.02em;text-transform:uppercase
+  }
+  .tile-d{font-size:12.5px;color:var(--muted);display:block;line-height:1.4;font-weight:500}
+  .tile-go{
+    font-family:"Space Mono",monospace;
+    font-size:11px;color:var(--terracotta);font-weight:700;
+    text-transform:uppercase;letter-spacing:.05em;margin-top:10px;display:block
+  }
+
+  /* ---------- category page ---------- */
+  .page-head{padding:18px 18px 4px}
+  .page-head .kicker{margin-bottom:8px}
+  .page-head h2{
+    font-family:"Bebas Neue",sans-serif;font-size:42px;font-weight:400;
+    text-transform:uppercase;letter-spacing:.01em;
+    margin:0 0 6px;line-height:.95;
+    text-shadow:2px 2px 0 var(--ochre)
+  }
+  .lede{color:var(--muted);font-size:15px;margin:0 0 6px;max-width:56ch}
+
+  section.content{padding:22px 18px 0}
+  h3.group{
+    font-family:"Space Mono",monospace;
+    font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--surface);background:var(--terracotta);display:inline-block;
+    padding:4px 10px;border-radius:3px;
+    margin:28px 0 12px
+  }
+  h3.group:first-child{margin-top:0}
+
+  .card{
+    background:var(--surface);border:1.5px solid var(--line);
+    border-left:5px solid var(--terracotta);
+    border-radius:4px 12px 12px 4px;
+    padding:16px 17px;margin-bottom:12px
+  }
+  /* match each page's card side-bar to its tile color on the overview */
+  #sport .card, #sherry .card{border-left-color:var(--terracotta)}
+  #food .card{border-left-color:var(--sea)}
+  #aperitivo .card{border-left-color:var(--ochre)}
+  #villages .card{border-left-color:var(--pink)}
+  .card h4{
+    font-size:16px;margin:0 0 3px;font-weight:700;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px
+  }
+  .card p{margin:0;font-size:14.5px;color:var(--muted)}
+  .tag{
+    font-family:"Space Mono",monospace;
+    font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+    color:var(--terracotta);background:var(--surface);border:1.3px solid var(--terracotta);
+    border-radius:4px;padding:2px 7px;position:relative;top:-1px
+  }
+  .tag.sea{color:var(--sea);border-color:var(--sea)}
+  .tag.ochre{color:var(--gold);border-color:var(--gold)}
+  .tag.star{color:var(--gold);background:transparent;border:1.3px solid var(--gold)}
+  .tag.skip{color:var(--muted);border-color:var(--muted)}
+  .dist{font-size:12.5px;color:var(--muted);font-weight:400}
+
+  .grid{display:grid;gap:12px}
+  @media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+
+  ul.plain{list-style:none;margin:0;padding:0}
+  ul.plain li{
+    font-size:14.5px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted)
+  }
+  ul.plain li:last-child{border-bottom:0}
+  ul.plain b{color:var(--ink);font-weight:600}
+
+  footer{
+    margin-top:44px;padding:22px 18px 0;border-top:1.5px dashed var(--line);
+    font-size:13px;color:var(--muted)
+  }
+
+  /* ---------- toolbar (lang + theme toggles) ---------- */
+  .toolbar{
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:42;
+    background:var(--surface);border-bottom:1.5px dashed var(--line);
+    display:flex;justify-content:flex-end;align-items:center;gap:8px;
+    padding:5px 14px;
+  }
+  .toggle-btn{
+    width:28px;height:28px;border-radius:999px;border:1.5px solid var(--ink);
+    background:var(--surface);color:var(--ink);font-size:13px;
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+    font-family:"Space Mono",monospace;font-weight:700;padding:0;
+    box-shadow:2px 2px 0 var(--terracotta);
+    transition:transform .1s ease,box-shadow .1s ease;
+  }
+  .toggle-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 transparent}
+
+  /* ---------- countdown bar ---------- */
+  .countdown-bar{
+    position:sticky;top:calc(39px + env(safe-area-inset-top,0px));z-index:40;
+    background:#20140b;border-bottom:2px solid var(--ochre);
+  }
+  .cd-inner{
+    max-width:860px;margin:0 auto;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:3px;padding:8px 14px;
+  }
+  .cd-cap{
+    font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--ochre);font-weight:700;text-align:center
+  }
+  .cd-nums{
+    font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.02em;
+    display:inline-flex;align-items:baseline;gap:2px;color:#fdf6e6
+  }
+  .cd-nums b{font-weight:400}
+  .cd-nums i{
+    font-family:"Space Mono",monospace;font-style:normal;font-size:10.5px;
+    color:var(--ochre);margin-right:9px
+  }
+  .cd-nums i:last-child{margin-right:0}
+  .cd-done{
+    font-family:"Bebas Neue",sans-serif;font-size:21px;letter-spacing:.02em;
+    text-transform:uppercase;color:var(--ochre);padding:2px 0;display:inline-block
+  }
+
+  /* ---------- confetti ---------- */
+  .confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+  .confetti-piece{
+    position:absolute;top:-12px;display:block;border-radius:2px;
+    animation-name:confetti-fall;animation-timing-function:ease-in;animation-fill-mode:forwards;
+  }
+  @keyframes confetti-fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1}
+    100%{transform:translateY(110vh) rotate(540deg);opacity:0}
+  }
+
+  /* ---------- back button ---------- */
+  .back-btn{
+    position:sticky;top:calc(99px + env(safe-area-inset-top,0px));z-index:30;
+    display:inline-flex;align-items:center;gap:6px;
+    margin:14px 0 0 18px;
+    background:var(--surface);color:var(--ink);border:2px solid var(--ink);
+    border-radius:999px;padding:8px 16px 8px 12px;font-size:13.5px;font-weight:700;
+    cursor:pointer;box-shadow:3px 3px 0 var(--pink);
+    font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.02em;
+    transition:transform .1s ease,box-shadow .1s ease;
+  }
+  .back-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 transparent}
+  .back-btn:hover{border-color:var(--terracotta);color:var(--terracotta)}
+
+  .end-link{
+    display:inline-block;margin:30px 18px 0;font-size:13.5px;font-weight:700;
+    color:var(--terracotta);text-decoration:none;font-family:"Space Mono",monospace;
+    text-transform:uppercase;letter-spacing:.02em;
+  }
+
+  .checklist{list-style:none;margin:0 0 4px;padding:0}
+  .checklist li{
+    font-size:14.5px;line-height:1.45;padding:7px 0 7px 24px;border-bottom:1px solid var(--line);
+    color:var(--ink);display:block;position:relative;break-inside:avoid;overflow-wrap:anywhere
+  }
+  .checklist li:last-child{border-bottom:0}
+  .checklist li::before{content:"☐";color:var(--terracotta);position:absolute;left:0;top:7px}
+  @media(min-width:640px){.checklist.cols{column-count:2;column-gap:28px}}
+  h4.sub{
+    font-family:"Space Mono",monospace;
+    font-size:12.5px;font-weight:700;color:var(--surface);background:var(--sea);
+    display:inline-block;padding:3px 9px;border-radius:3px;
+    margin:16px 0 6px;text-transform:uppercase;letter-spacing:.03em
+  }
+  h4.sub{display:table}
+  #groceries h3.group{display:table}
+
+  .page[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="langToggle" class="toggle-btn" type="button" aria-label="Cambia lingua / Switch language" title="ITA / ENG">🇮🇹</button>
+  <button id="themeToggle" class="toggle-btn" type="button" aria-label="Cambia tema / Switch theme" title="Dark / Light">🌙</button>
+</div>
+
+<div class="countdown-bar" id="countdownBar">
+  <div class="cd-inner" id="cdInner">
+    <span class="cd-cap" data-it="🎆 Conto alla rovescia a mezzanotte">🎆 Countdown to midnight</span>
+    <span class="cd-nums" id="cdNums">
+      <b id="cdD">--</b><i>d</i>
+      <b id="cdH">--</b><i>h</i>
+      <b id="cdM">--</b><i>m</i>
+      <b id="cdS">--</b><i>s</i>
+    </span>
+  </div>
+</div>
+
+<button id="backBtn" class="back-btn" onclick="location.hash=''" hidden data-it="&larr; Torna al menu">&larr; Back to overview</button>
+
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section class="page" id="home">
+
+    <div class="hero-wrap">
+      <svg class="hero-art" viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A retro-poster sunburst over the waves and whitewashed rooftops of the Cádiz coast">
+        <g transform="translate(740,58)">
+          <g class="fill-terracotta">
+            <path d="M0,-92 L11,-40 L-11,-40 Z"/>
+            <path d="M65,-65 L36,-24 L20,-38 Z"/>
+            <path d="M92,0 L40,11 L40,-11 Z"/>
+            <path d="M65,65 L36,24 L20,38 Z"/>
+            <path d="M0,92 L11,40 L-11,40 Z"/>
+            <path d="M-65,65 L-36,24 L-20,38 Z"/>
+            <path d="M-92,0 L-40,11 L-40,-11 Z"/>
+            <path d="M-65,-65 L-36,-24 L-20,-38 Z"/>
+          </g>
+          <g class="fill-pink" transform="rotate(22.5)">
+            <path d="M0,-78 L9,-34 L-9,-34 Z"/>
+            <path d="M55,-55 L30,-20 L17,-32 Z"/>
+            <path d="M78,0 L34,9 L34,-9 Z"/>
+            <path d="M55,55 L30,20 L17,32 Z"/>
+            <path d="M0,78 L9,34 L-9,34 Z"/>
+            <path d="M-55,55 L-30,20 L-17,32 Z"/>
+            <path d="M-78,0 L-34,9 L-34,-9 Z"/>
+            <path d="M-55,-55 L-30,-20 L-17,-32 Z"/>
+          </g>
+          <circle r="30" class="fill-ochre"/>
+        </g>
+        <path d="M0,168 C120,140 180,192 300,168 C420,144 480,192 600,168 C720,144 780,188 860,168 L860,220 L0,220 Z" class="fill-sea2"/>
+        <path d="M0,184 C140,162 200,204 320,184 C440,164 520,204 640,184 C740,168 800,200 860,184 L860,220 L0,220 Z" class="fill-sea"/>
+        <rect x="40" y="146" width="46" height="38" class="fill-white"/>
+        <rect x="40" y="136" width="46" height="12" class="fill-terracotta"/>
+        <rect x="95" y="156" width="34" height="28" class="fill-white"/>
+        <rect x="95" y="148" width="34" height="10" class="fill-pink"/>
+        <rect x="600" y="150" width="40" height="34" class="fill-white"/>
+        <rect x="600" y="140" width="40" height="12" class="fill-terracotta"/>
+        <rect x="648" y="160" width="30" height="24" class="fill-white"/>
+        <rect x="648" y="152" width="30" height="10" class="fill-pink"/>
+      </svg>
+      <div class="scallop"></div>
+
+      <header class="hero">
+        <p class="kicker" data-it="28 dicembre – 2 gennaio">28 December – 2 January</p>
+        <h1 data-it="Conil &amp; la costa di Cádiz">Conil &amp; the Cádiz coast</h1>
+        <div class="facts">
+          <span class="chip" data-it="🌡️ 16°C di giorno, 12°C di notte">🌡️ 16°C by day, 12°C at night</span>
+          <span class="chip" data-it="🌊 Mare a 17°C, muta d'obbligo">🌊 Sea 17°C, wetsuit weather</span>
+          <span class="chip" data-it="🌅 Luce dalle 08:30 alle 18:10">🌅 Light from 08:30 to 18:10</span>
+          <span class="chip" data-it="💨 C'è vento, ed è proprio il punto">💨 Windy, this is the point</span>
+        </div>
+      </header>
+    </div>
+
+    <div class="pad">
+      <div class="note">
+        <strong data-it="Leggete questo per primo">Read this first</strong>
+        <span data-it="Conil è un paese estivo: a fine dicembre una buona parte di chiringuitos e locali notturni è chiusa, il centro storico resta vivo ma più tranquillo. Il 1° gennaio è morto, tutto chiuso. Il 31 si esce solo a pranzo, poi tutti a casa con le famiglie. Controllate orari e social prima di uscire, sempre.">Conil is a summer town. In late December a good share of beach bars and nightlife is shuttered; the old town keeps going, just quieter. 1 January is dead, everything closed. 31 December is lunch only, then everyone goes home to their families. Check hours and socials before heading out, every time.</span>
+      </div>
+
+      <h2 class="section-title" data-it="Scegli un argomento">Pick a topic</h2>
+      <nav class="tiles" aria-label="Sections">
+        <a class="tile c-terracotta" href="#sport">
+          <span class="tile-ic">🏄</span>
+          <span class="tile-t" data-it="Sport">Sport</span>
+          <span class="tile-d" data-it="Surf a El Palmar, scogliere, yoga">Surf at El Palmar, cliff walks, yoga</span>
+          <span class="tile-go" data-it="Apri →">Open →</span>
+        </a>
+        <a class="tile c-sea" href="#food">
+          <span class="tile-ic">🍽️</span>
+          <span class="tile-t" data-it="Ristoranti">Restaurants</span>
+          <span class="tile-d" data-it="Tonno di almadraba, dalla spiaggia al Michelin">Almadraba tuna, beach to Michelin</span>
+          <span class="tile-go" data-it="Apri →">Open →</span>
+        </a>
+        <a class="tile c-ochre" href="#aperitivo">
+          <span class="tile-ic">🍸</span>
+          <span class="tile-t" data-it="Aperitivo">Aperitivo</span>
+          <span class="tile-d" data-it="Patii, piazze, drink al tramonto">Patios, plazas, sunset drinks</span>
+          <span class="tile-go" data-it="Apri →">Open →</span>
+        </a>
+        <a class="tile c-pink" href="#villages">
+          <span class="tile-ic">🏘️</span>
+          <span class="tile-t" data-it="Paesi &amp; shopping">Villages &amp; shops</span>
+          <span class="tile-d" data-it="Conil, Vejer, Cádiz">Conil, Vejer, Cádiz</span>
+          <span class="tile-go" data-it="Apri →">Open →</span>
+        </a>
+        <a class="tile c-terracotta" href="#sherry">
+          <span class="tile-ic">🍷</span>
+          <span class="tile-t" data-it="Sherry &amp; vermut">Sherry &amp; vermut</span>
+          <span class="tile-d" data-it="Bodegas a Jerez, degustazioni">Jerez bodegas, tastings</span>
+          <span class="tile-go" data-it="Apri →">Open →</span>
+        </a>
+        <a class="tile c-sea" href="#practical">
+          <span class="tile-ic">✅</span>
+          <span class="tile-t" data-it="Prima di partire">Before you go</span>
+          <span class="tile-d" data-it="Prenotazioni, permessi, logistica">Bookings, permits, logistics</span>
+          <span class="tile-go" data-it="Apri →">Open →</span>
+        </a>
+        <a class="tile c-ochre" href="#groceries">
+          <span class="tile-ic">🛒</span>
+          <span class="tile-t" data-it="Spesa">Groceries</span>
+          <span class="tile-d" data-it="Idee per la spesa dei primi giorni, solo come spunto">First-days shopping ideas, just for inspiration</span>
+          <span class="tile-go" data-it="Apri →">Open →</span>
+        </a>
+      </nav>
+
+      <footer data-it="Realizzato da una ricerca di settembre 2026 per il periodo 28 dicembre – 2 gennaio, con base alla Playa de la Fontanilla, Conil. I tempi di guida sono indicativi, fuori dal traffico. Molti locali di Conil hanno orari stagionali: prendete tutto come una buona pista, non una garanzia, e telefonate prima di guidare un'ora.">
+        Built from research in September 2026 for 28 December – 2 January, based at Playa de la Fontanilla, Conil. Drive times are approximate and off-peak. Many Conil places run seasonal hours, so treat everything here as a strong lead rather than a guarantee, and phone before you drive an hour.
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ SPORT ============ -->
+  <section class="page" id="sport" hidden>
+    <div class="azulejo"></div>
+    <div class="page-head">
+      <p class="kicker">🏄 Sport</p>
+      <h2 data-it="Surf, escursioni e vento">Surf, hikes &amp; wind</h2>
+      <p class="lede" data-it="Da Conil siete a dieci minuti da El Palmar, il miglior surf invernale della provincia. L'acqua è a 17°C: serve una muta 4/3, non l'ottimismo.">From Conil you are ten minutes from El Palmar, the best winter surf in the province. Water is 17°C, so a 4/3 wetsuit, not optimism.</p>
+    </div>
+    <section class="content">
+      <h3 class="group" data-it="Surf &amp; vento">Surf &amp; wind</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4>El Palmar <span class="dist">10 min</span> <span class="tag">doorstep surf</span></h4>
+          <p data-it="Il miglior beach break della provincia, e rende meglio proprio in inverno. Scuole aperte tutto l'anno. Onde più grandi però: ai principianti una lezione solo se le previsioni sono clementi. Non promettete a nessuno la prima onda.">The best beach break in the province and it works best in winter. Schools open all year. Bigger waves though, so beginners get a lesson only if the forecast is kind. Do not promise anyone a first wave.</p>
+        </div>
+        <div class="card">
+          <h4>Tarifa kite <span class="dist">45 min</span> <span class="tag skip">gamble</span></h4>
+          <p data-it="Los Lances e Valdevaqueros funzionano tutto l'anno, ma dicembre è bassa stagione e il vento è lunatico. Ottimo se arriva una finestra, inutile se no. Prenotate all'ultimo e tenete un piano B.">Los Lances and Valdevaqueros run year round, but December is low season and the wind is moody. Great if a window lands, useless if it does not. Book late, keep a backup plan.</p>
+        </div>
+      </div>
+
+      <h3 class="group" data-it="A piedi">On foot</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4 data-it="Calas de Roche">Calas de Roche <span class="dist">from the door</span></h4>
+          <p data-it="Uscite di casa e andate verso nord lungo le scogliere: Cala del Aceite, le calette di Roche, il faro di Roche. Circa 6 km a tratta, facile. Alcune calette si collegano solo con la bassa marea, controllate le maree.">Out of the door and north along the cliffs: Cala del Aceite, the Roche coves, the Faro de Roche lighthouse. About 6 km one way, easy. Some coves only connect at low tide, so check the tides.</p>
+        </div>
+        <div class="card">
+          <h4>Castilnovo <span class="dist">from the door</span></h4>
+          <p data-it="Verso sud: la spiaggia selvaggia di Castilnovo con la sua torre, fino a El Palmar. Chilometri di sabbia piatta e compatta con la bassa marea, perfetta per correre.">South instead: the wild Castilnovo beach and its watchtower, all the way toward El Palmar. Kilometres of flat, hard sand at low tide, made for running.</p>
+        </div>
+        <div class="card">
+          <h4 data-it="Scogliere di Barbate">Barbate cliff walk <span class="dist">25 min</span></h4>
+          <p data-it="Da Hierbabuena a Caños de Meca su scogliere di 100 m, passando per la Torre del Tajo. Circa 7 km, due ore, facile, senza permesso. La miglior passeggiata costiera della zona.">Hierbabuena beach to Caños de Meca along 100 m cliffs, past the Torre del Tajo. About 7 km and two hours, easy, no permit. The best coastal walk in the area by a distance.</p>
+        </div>
+        <div class="card">
+          <h4>Grazalema <span class="dist">1 h 30</span> <span class="tag sea">permit</span></h4>
+          <p data-it="La Garganta Verde è una gola di 400 m con i grifoni, El Pinsapar una rara foresta di abeti. Entrambi gratuiti ma serve un permesso, da chiedere circa un mese prima. Una giornata intera.">Garganta Verde is a 400 m gorge with griffon vultures. El Pinsapar is a rare fir forest. Both free but both need a permit, so apply about a month ahead. A whole day, not an afternoon.</p>
+        </div>
+      </div>
+
+      <h3 class="group" data-it="Yoga">Yoga</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4>La Casa del Yoga <span class="dist">Conil, 10 min walk</span></h4>
+          <p data-it="Lo studio più apprezzato del paese, in Calle Laguna. Vinyasa dinamico e Rocket yoga, anche sessioni in spiaggia. Chiedete se fanno lezioni singole o una sessione privata per il gruppo nella settimana di Capodanno.">The best-reviewed studio in town, on Calle Laguna. Dynamic vinyasa and Rocket yoga, plus sessions on the beach. Ask whether they take drop-ins, or book a private session for the group over New Year week.</p>
+        </div>
+        <div class="card">
+          <h4>Yoga with Rhona <span class="dist">Conil</span> <span class="tag">book as a group</span></h4>
+          <p data-it="Insegnante formata a Londra che ora vive a Conil: vinyasa flow, Rocket e yin, lezioni di gruppo e private. Un unico messaggio e prenotate una sessione per tutti e otto.">London-trained teacher now based in Conil: vinyasa flow, Rocket and yin, group and private classes. One message and you have a session for all eight of you.</p>
+        </div>
+        <div class="card">
+          <h4>Escuela de Surf Conil <span class="dist">Conil</span></h4>
+          <p data-it="Yoga vinyasa-ashtanga al mattino sulla terrazza con vista mare, pensato come complemento al surf. Comodo se qualcuno fa lezione di surf e vuole prepararsi.">Morning vinyasa-ashtanga on a rooftop terrace with a sea view, built around their surf lessons. Handy if anyone is taking a surf class anyway.</p>
+        </div>
+      </div>
+
+      <ul class="plain">
+        <li data-it="&lt;b&gt;Cavalli&lt;/b&gt; in spiaggia a El Palmar, 10 minuti."><b>Horse riding</b> on the beach at El Palmar, 10 minutes away.</li>
+        <li data-it="&lt;b&gt;Paddle board&lt;/b&gt; nel canale di Sancti Petri, 30 minuti, molto più calmo dell'oceano aperto."><b>Paddle board</b> in the Sancti Petri channel, 30 minutes, far calmer than the open Atlantic.</li>
+        <li data-it="&lt;b&gt;San Silvestre&lt;/b&gt;: la corsa in maschera di 5 km a Chiclana il 30 dicembre, 25 minuti. Jerez fa la sua il 31 alle 17:00."><b>San Silvestre</b>: the 5 km fancy-dress run in Chiclana on 30 December, 25 minutes. Jerez does its own on the 31st at 17:00.</li>
+      </ul>
+      <a class="end-link" href="#" data-it="&larr; Torna al menu">&larr; Back to overview</a>
+    </section>
+  </section>
+
+  <!-- ============ FOOD ============ -->
+  <section class="page" id="food" hidden>
+    <div class="azulejo"></div>
+    <div class="page-head">
+      <p class="kicker">🍽️ Restaurants</p>
+      <h2 data-it="Dove mangiare">Where to eat</h2>
+      <p class="lede" data-it="Conil vive di tonno rosso di almadraba, e le serate migliori sono a dieci minuti a piedi. Prenotate adesso, mai per il 31 o il 1° gennaio, e telefonate: gli orari invernali cambiano.">Conil lives on almadraba red tuna, and the best nights are a ten-minute walk away. Book now, never for 31 December or 1 January, and phone first: winter hours shift.</p>
+    </div>
+    <section class="content">
+
+      <h3 class="group" data-it="Sotto casa — Fontanilla">On your doorstep — Fontanilla</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4>Francisco La Fontanilla <span class="dist">on the beach</span> <span class="tag">tuna</span></h4>
+          <p data-it="Terrazza sulla spiaggia, pesce classico e piatti più moderni. Il tonno rosso selvaggio in tartare, tataki o sashimi è il motivo per venire. La cena speciale senza prendere l'auto.">Beachfront terrace, classic seafood alongside more modern plates. Wild red tuna as tartare, tataki or sashimi is the reason to come. The special dinner that needs no car.</p>
+        </div>
+        <div class="card">
+          <h4>Restaurante La Fontanilla <span class="dist">on the beach</span> <span class="tag ochre">classic</span></h4>
+          <p data-it="Sulla sabbia da oltre cinquant'anni, stessa famiglia del precedente. Pesce locale, la specialità è l'urta a la Fontanilla. Vecchia scuola, nel senso buono.">On the sand for over fifty years, same family as the one above. Local fish, house speciality urta a la Fontanilla. Old school in the good sense.</p>
+        </div>
+        <div class="card">
+          <h4>Feduchy Playa &amp; Feduchy Lounge <span class="dist">beach / town</span> <span class="tag">hip</span></h4>
+          <p data-it="Il chiringuito sulla Fontanilla fa riso e tonno marinato con vista tramonto. La versione Lounge in paese fa tapas gourmet moderne, tipo tataki di tonno con salse esotiche. Per il gruppo, il Lounge in inverno è la scommessa più sicura.">The chiringuito on Fontanilla does rice dishes and marinated tuna with a sunset view. The Lounge in town does modern gourmet tapas, tuna tataki with exotic sauces. In winter, the Lounge is the safer bet for the group.</p>
+        </div>
+      </div>
+
+      <h3 class="group" data-it="In paese — 10 minuti a piedi">In town — 10 minutes on foot</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4>Séptimo Arte <span class="dist">gastrobar</span> <span class="tag">hip</span></h4>
+          <p data-it="Gastrobar a tema cinema: tapas creative di cucina d'autore, cocktail d'autore, buona carta dei vini, ambiente intimo. Il posto più da trentacinquenni del paese.">Cinema-themed gastrobar: creative chef's tapas, signature cocktails, a good wine list, an intimate room. The most 35-year-old-friendly spot in town.</p>
+        </div>
+        <div class="card">
+          <h4>Los Hermanitos <span class="dist">gastrobar</span> <span class="tag">hip</span></h4>
+          <p data-it="Gastrobar moderno: cucina gaditana tradizionale con influenze contemporanee, tapas creative e drink fatti bene. Tanto movimento la sera.">Modern gastrobar mixing Cádiz tradition with contemporary touches. Creative tapas, properly made drinks, lively at night.</p>
+        </div>
+        <div class="card">
+          <h4>Cooking Almadraba <span class="dist">Conil</span></h4>
+          <p data-it="Lo chef Mauro Barreiro, dal 2018, rilegge pesce e carne tradizionali in chiave moderna, con il tonno rosso di almadraba al centro.">Chef Mauro Barreiro has been reworking traditional seafood and meat with a modern twist since 2018, with almadraba red tuna at the centre.</p>
+        </div>
+        <div class="card">
+          <h4>Blanco y Verde <span class="dist">Conil centre</span></h4>
+          <p data-it="Vino locale, pesce e carne alla brace. Una cena solida senza sorprese negative.">Local wine, seafood and grilled meat. A solid dinner with no bad surprises.</p>
+        </div>
+        <div class="card">
+          <h4>Bar Los Hermanos <span class="dist">old town</span> <span class="tag ochre">local</span></h4>
+          <p data-it="Il classico: fritture di pesce, chocos, boquerones, prezzi onesti, bancone pieno di gente del posto. Per il pranzo veloce.">The classic: fried fish, chocos, boquerones, honest prices, a counter full of locals. Lunch done fast.</p>
+        </div>
+      </div>
+
+      <h3 class="group" data-it="Vale il viaggio">Worth the drive</h3>
+      <div class="note">
+        <strong data-it="Aponiente è chiuso">Aponiente is closed</strong>
+        <span data-it="Il tre stelle di Ángel León chiude tutto l'inverno. Cancellatelo e non sentitevi in colpa.">Ángel León's three-star place shuts all winter. Cross it off and stop feeling bad about it.</span>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h4>El Muro <span class="dist">Vejer, 15 min</span></h4>
+          <p data-it="Minuscolo, andaluso contemporaneo, circa 35 €. Fagioli con vongole, tortilla de tagarninas. Prenotate, i tavoli sono pochissimi.">Tiny, contemporary Andalusian, around €35. Beans with clams, tortilla de tagarninas. Book, there are barely any tables.</p>
+        </div>
+        <div class="card">
+          <h4>El Jardín del Califa <span class="dist">Vejer, 15 min</span> <span class="tag ochre">veggie friendly</span></h4>
+          <p data-it="Cucina moresca in una casa del '500. Tajine, cous cous, veri piatti vegetariani. Anche la terrazza per un drink all'ora d'oro.">Moorish cooking in a 16th-century house. Tagines, couscous, proper vegetarian dishes. The terrace is also a great golden-hour drink.</p>
+        </div>
+        <div class="card">
+          <h4>Hormaza 19 <span class="dist">Chiclana, 25 min</span> <span class="tag star">4.8★</span></h4>
+          <p data-it="Giovane coppia uscita da cucine importanti, grill creativo nel centro di Chiclana. Tartare di tonno e prosciutto con gelato alla senape. Prenotate.">Young couple out of serious kitchens, creative grill in old Chiclana. Tuna-and-ham tartare with mustard ice cream. Book ahead.</p>
+        </div>
+        <div class="card">
+          <h4>Almanaque <span class="dist">Cádiz, 45 min</span> <span class="tag">best group bet</span></h4>
+          <p data-it="Cucina di mercato moderna, Bib Gourmand, circa 35 € a testa. Rilassato per un gruppo grande, buono abbastanza da non far lamentare nessuno.">Modern market cooking, Bib Gourmand, around €35 a head. Relaxed enough for a big group, good enough that nobody complains.</p>
+        </div>
+        <div class="card">
+          <h4>Código de Barra <span class="dist">Cádiz, 45 min</span> <span class="tag star">1 star</span></h4>
+          <p data-it="Menu degustazione che racconta 3000 anni di Cádiz. Da mercoledì a sabato, ben oltre 95 €. Verificate le ferie di gennaio.">Tasting menu telling 3000 years of Cádiz history. Wednesday to Saturday, well over €95. Check they are not on January holidays.</p>
+        </div>
+        <div class="card">
+          <h4>Tohqa <span class="dist">El Puerto, 45 min</span> <span class="tag star">1 star</span></h4>
+          <p data-it="Squadra giovane, tutto sulla brace. Lo stellato più divertente.">Young team, live fire, everything over coals. The most fun of the starred options.</p>
+        </div>
+        <div class="card">
+          <h4>La Carboná <span class="dist">Jerez, 50 min</span></h4>
+          <p data-it="Ex cantina dove lo sherry entra in quasi ogni piatto. Il pranzo ovvio nella giornata delle bodegas.">An old winery where sherry goes into nearly every dish. The obvious lunch on bodega day.</p>
+        </div>
+        <div class="card">
+          <h4>Casa Bigote <span class="dist">Sanlúcar, 1 h 10</span></h4>
+          <p data-it="Pesce leggendario sul lungofiume di Bajo de Guía, davanti a Doñana. I langostinos de Sanlúcar sono il motivo del viaggio.">Legendary seafood on the Bajo de Guía waterfront facing Doñana. Langostinos de Sanlúcar are the reason you drove.</p>
+        </div>
+      </div>
+
+      <ul class="plain">
+        <li data-it="&lt;b&gt;Casa Manteca&lt;/b&gt;, Cádiz. Chicharrones sulla carta oleata, fino ghiacciato, zero pretese."><b>Casa Manteca</b>, Cádiz. Chicharrones on waxed paper, a cold fino, zero pretension.</li>
+        <li data-it="&lt;b&gt;Freiduría Las Flores&lt;/b&gt;, Cádiz. Pesce fritto nel cono di carta, la religione locale."><b>Freiduría Las Flores</b>, Cádiz. Fried fish in a paper cone, the local religion.</li>
+        <li data-it="&lt;b&gt;Casa Balbino&lt;/b&gt;, Sanlúcar. Tortillitas de camarones, niente prenotazioni, calca perenne."><b>Casa Balbino</b>, Sanlúcar. Tortillitas de camarones, no reservations, permanent scrum.</li>
+        <li data-it="&lt;b&gt;LÚ Cocina y Alma&lt;/b&gt; e &lt;b&gt;Mantúa&lt;/b&gt;, Jerez. Due stelle e una stella. Telefonate prima, spesso chiudono a inizio gennaio."><b>LÚ Cocina y Alma</b> and <b>Mantúa</b>, Jerez. Two stars and one star. Call first, both often close in early January.</li>
+      </ul>
+      <a class="end-link" href="#" data-it="&larr; Torna al menu">&larr; Back to overview</a>
+    </section>
+  </section>
+
+  <!-- ============ APERITIVO ============ -->
+  <section class="page" id="aperitivo" hidden>
+    <div class="azulejo"></div>
+    <div class="page-head">
+      <p class="kicker">🍸 Aperitivo</p>
+      <h2 data-it="Un drink prima di cena">Bars for a drink before dinner</h2>
+      <p class="lede" data-it="In inverno il centro storico di Conil fa la sera meglio di qualsiasi chiringuito: patii, piazze, cocktail. Molti locali sono stagionali, controllate i social.">In winter, Conil's old town does the evening better than any beach bar: patios, plazas, cocktails. Plenty of places are seasonal, so check their socials.</p>
+    </div>
+    <section class="content">
+
+      <h3 class="group" data-it="Sotto casa — Fontanilla">On your doorstep — Fontanilla</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4 data-it="Tramonto sulla Fontanilla">Fontanilla sunset <span class="dist">your beach</span></h4>
+          <p data-it="Il sole cala sull'Atlantico proprio davanti a voi. Portate qualcosa di freddo. Gratis, e migliore di quasi tutti i bar.">The sun drops into the Atlantic right in front of you. Bring something cold. Free, and better than most bars.</p>
+        </div>
+        <div class="card">
+          <h4>Oasis Playa <span class="dist">Fontanilla</span></h4>
+          <p data-it="Bar e grill con vista sul tramonto, il sundowner a due passi. Verificate che sia aperto in inverno.">Bar and grill with a sunset view, the sundowner two steps away. Confirm it is open in winter.</p>
+        </div>
+      </div>
+
+      <h3 class="group" data-it="Centro storico — 10 minuti a piedi">Old town — 10 minutes on foot</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4>La Tertulia <span class="dist">old town</span> <span class="tag">our crowd</span></h4>
+          <p data-it="Una casa storica trasformata in bar, patii pieni di piante, cocktail e gin tonic, un tavolo da biliardo. Il pubblico tipico ha 30-45 anni. Arrivate presto se volete il biliardo.">A historic house turned bar, plant-filled patios, cocktails and G&amp;Ts, a pool table. The typical crowd is 30 to 45. Go early if you want the pool table.</p>
+        </div>
+        <div class="card">
+          <h4>Palo Palo <span class="dist">Plaza de España</span></h4>
+          <p data-it="Tavoli alti di legno sulla piazza principale, birra fredda, musica dal vivo la sera.">High wooden tables on the main square, cold beer, live music in the evening.</p>
+        </div>
+        <div class="card">
+          <h4>El Tren <span class="dist">old town</span></h4>
+          <p data-it="Un classico del centro: cocktail vari, serate a tema e DJ set. Per quando la sera vuole continuare.">An old-town classic: a broad cocktail list, themed nights and DJ sets. For when the evening wants to keep going.</p>
+        </div>
+        <div class="card">
+          <h4>La Luna <span class="dist">old town</span></h4>
+          <p data-it="Terrazza con vista sul mare e sul centro storico.">A terrace looking out over the sea and the old town.</p>
+        </div>
+        <div class="card">
+          <h4>Séptimo Arte &amp; Los Hermanitos <span class="dist">gastrobars</span></h4>
+          <p data-it="Gli stessi gastrobar della pagina ristoranti funzionano benissimo anche solo per il cocktail prima di cena.">The same two gastrobars from the restaurant page work just as well for a pre-dinner cocktail.</p>
+        </div>
+      </div>
+
+      <h3 class="group" data-it="Vale la gita">Worth the trip</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4>La Caleta &amp; San Juan de Dios <span class="dist">Cádiz, 45 min</span></h4>
+          <p data-it="La spiaggia del tramonto nel centro storico, poi le terrazze sulla grande piazza.">The sunset beach in the old town, then terraces on the big square.</p>
+        </div>
+        <div class="card">
+          <h4>Tabanco El Pasaje <span class="dist">Jerez, 50 min</span></h4>
+          <p data-it="Aperto dal 1925. Vino dalla botte, conto scritto col gesso sul bancone, flamenco dal vivo in orari fissi. Minuscolo, arrivate presto.">Open since 1925. Wine from the barrel, bill chalked on the counter, live flamenco on a schedule. Tiny, so turn up early.</p>
+        </div>
+        <div class="card">
+          <h4>Tabanco Las Banderillas <span class="dist">Jerez, 50 min</span></h4>
+          <p data-it="Foto di corride ovunque, il cibo migliore tra i tabancos, pieno di gente del posto dalle nove.">Bullfighting photos everywhere, the best food of the tabancos, packed with locals by nine.</p>
+        </div>
+        <div class="card">
+          <h4>El Guitarrón de San Pedro <span class="dist">Jerez, 50 min</span></h4>
+          <p data-it="Quello che i turisti non trovano. Flamenco serio in un angolo tranquillo del quartiere di San Pedro.">The one tourists miss. Serious flamenco in a quiet corner of the San Pedro quarter.</p>
+        </div>
+      </div>
+      <a class="end-link" href="#" data-it="&larr; Torna al menu">&larr; Back to overview</a>
+    </section>
+  </section>
+
+  <!-- ============ VILLAGES ============ -->
+  <section class="page" id="villages" hidden>
+    <div class="azulejo"></div>
+    <div class="page-head">
+      <p class="kicker">🏘️ Villages &amp; shops</p>
+      <h2 data-it="Gite tra paesi e boutique">Boutique days out</h2>
+      <p class="lede" data-it="Conil a piedi, Vejer per lo shopping, Cádiz per la città, il resto dipende da quanto volete guidare.">Conil on foot, Vejer for shops, Cádiz for the city, everything else depending on how much you want to drive.</p>
+    </div>
+    <section class="content">
+      <div class="grid two">
+        <div class="card">
+          <h4>Conil old town <span class="dist">10 min walk</span> <span class="tag">doorstep</span></h4>
+          <p data-it="Arco de la Villa del 1502, Plaza de España, Torre de Guzmán, il mercato d'arte e artigianato nel vecchio mercato. Niente catene: negozietti con conserve di tonno di almadraba, vini gaditani, ceramiche dipinte a mano.">The 1502 Arco de la Villa gate, Plaza de España, the Torre de Guzmán, the art and craft market in the old food hall. No chains: small shops with almadraba tuna conserves, Cádiz wines, hand-painted ceramics.</p>
+        </div>
+        <div class="card">
+          <h4>Vejer de la Frontera <span class="dist">15 min</span> <span class="tag ochre">top pick</span></h4>
+          <p data-it="Paese bianco in collina, vicoli moreschi, e la miglior concentrazione di boutique indipendenti e botteghe di ceramica della provincia. Ora è praticamente dietro l'angolo.">White hilltop town, Moorish streets, and the best run of independent boutiques and ceramic studios in the province. Now practically round the corner.</p>
+        </div>
+        <div class="card">
+          <h4>Los Caños de Meca <span class="dist">20 min</span></h4>
+          <p data-it="Villaggio hippie-surfista e il faro di Trafalgar, dove si combatté la battaglia. Tramonto enorme. Combinatelo con la passeggiata di Barbate.">Hippie-surfer village and the Trafalgar lighthouse, off which the battle was fought. Huge sunset. Pair it with the Barbate cliff walk.</p>
+        </div>
+        <div class="card">
+          <h4>Cádiz old town <span class="dist">45 min</span></h4>
+          <p data-it="Compatta, salmastra, splendida. La Viña per le tapas, Torre Tavira per la vista, il Mercado Central per tutto. La gita grande più facile.">Compact, salty, gorgeous. La Viña for tapas, Torre Tavira for the view, Mercado Central for everything. Easiest big day out.</p>
+        </div>
+        <div class="card">
+          <h4>Medina Sidonia <span class="dist">30 min</span></h4>
+          <p data-it="Paese bianco nell'entroterra, quasi zero turisti, famoso per i dolci. Mezza giornata quando nessuno vuole guidare tanto.">Inland white town, almost no tourists, famous for its pastries. A good half day when nobody can face a long drive.</p>
+        </div>
+        <div class="card">
+          <h4>Bolonia &amp; Baelo Claudia <span class="dist">40 min</span></h4>
+          <p data-it="Rovine romane su una spiaggia selvaggia di dune. Abbinate alla medina di Tarifa. Controllate gli orari invernali.">Roman ruins on a wild dune beach. Pair with Tarifa's old medina. Check winter hours, the site closes some days.</p>
+        </div>
+        <div class="card">
+          <h4>El Puerto de Santa María <span class="dist">45 min</span></h4>
+          <p data-it="Bodegas e la Ribera del Marisco. Base comoda per la giornata dello sherry.">Bodegas plus the Ribera del Marisco seafood strip. A handy base for sherry day.</p>
+        </div>
+        <div class="card">
+          <h4>Sanlúcar de Barrameda <span class="dist">1 h 10</span></h4>
+          <p data-it="Manzanilla, langostinos, Doñana dall'altra parte del fiume. Lontano da Conil, ma vale una giornata.">Manzanilla, langostinos, Doñana across the river. A long way from Conil, but worth a full day.</p>
+        </div>
+        <div class="card">
+          <h4>Grazalema &amp; Zahara <span class="dist">1 h 30</span></h4>
+          <p data-it="I paesi di montagna più belli, a 30 minuti l'uno dall'altro. Vale solo insieme all'escursione.">The prettiest mountain villages, 30 minutes apart. Only worth it combined with the hike.</p>
+        </div>
+        <div class="card">
+          <h4>Setenil de las Bodegas <span class="dist">1 h 45</span> <span class="tag skip">skip</span></h4>
+          <p data-it="Case costruite sotto la roccia, fotogeniche, lontanissime. Una giornata intera per una strada.">Houses built under an overhanging rock, very photogenic, very far. A whole day for one street.</p>
+        </div>
+      </div>
+      <a class="end-link" href="#" data-it="&larr; Torna al menu">&larr; Back to overview</a>
+    </section>
+  </section>
+
+  <!-- ============ SHERRY ============ -->
+  <section class="page" id="sherry" hidden>
+    <div class="azulejo"></div>
+    <div class="page-head">
+      <p class="kicker">🍷 Sherry &amp; vermut</p>
+      <h2 data-it="Degustare la provincia">Tasting the province</h2>
+      <p class="lede" data-it="Lo sherry viene da Jerez, a circa 50 minuti da Conil. È la cosa migliore che fa questa zona: scegliete un autista o dividete le auto.">Sherry comes from Jerez, about 50 minutes from Conil. It is the single best thing the area does, so pick a designated driver or split the cars.</p>
+    </div>
+    <section class="content">
+      <div class="grid two">
+        <div class="card">
+          <h4>Lustau <span class="dist">Jerez, 50 min</span> <span class="tag ochre">start here</span></h4>
+          <p data-it="La casa di riferimento per gli sherry almacenista. Degustazioni da 18 € per otto vini fino a 50 € con brandy, aceto e cibo. Si finisce col loro vermut. Chiuso la domenica pomeriggio.">The reference house for independent almacenista sherries. Tastings from €18 for eight wines up to €50 with brandy, vinegar and food. Ends with their vermouth. Closed Sunday afternoons.</p>
+        </div>
+        <div class="card">
+          <h4>Gutiérrez Colosía <span class="dist">El Puerto, 45 min</span> <span class="tag ochre">best for groups</span></h4>
+          <p data-it="Piccola, familiare, sul fiume. Sei vini commentati per circa 15 € e gestiscono bene i gruppi. La visita col miglior rapporto qualità-prezzo.">Small, family run, on the river. Six wines commented for about €15, and they take groups properly. The best value visit of the lot.</p>
+        </div>
+        <div class="card">
+          <h4>Bodegas Tradición <span class="dist">Jerez, 50 min</span> <span class="tag skip">nerds only</span></h4>
+          <p data-it="Solere VORS antichissime e una collezione privata con Goya e Velázquez. Solo feriali, solo su prenotazione.">Very old VORS soleras and a private collection with Goya and Velázquez on the walls. Weekdays only, reservation only.</p>
+        </div>
+        <div class="card">
+          <h4>Tío Pepe, González Byass <span class="dist">Jerez, 50 min</span></h4>
+          <p data-it="La cattedrale. Grande, curata, tour quotidiani, programma natalizio tra le botti.">The cathedral. Big, polished, daily tours, Christmas programming in the barrel halls.</p>
+        </div>
+        <div class="card">
+          <h4>Barbadillo <span class="dist">Sanlúcar, 1 h 10</span></h4>
+          <p data-it="Specialisti della Manzanilla, con l'unico museo della Manzanilla al mondo. Tour e degustazione circa 21 €. Abbinate al pranzo a Bajo de Guía.">Manzanilla specialists with the only Manzanilla museum in the world. Tour and tasting around €21. Combine with lunch at Bajo de Guía.</p>
+        </div>
+        <div class="card">
+          <h4 data-it="Vermut a Cádiz">Vermut in Cádiz <span class="dist">45 min</span></h4>
+          <p data-it="&lt;b&gt;La Vermutería&lt;/b&gt; e &lt;b&gt;Café de Levante&lt;/b&gt; ruotano tutto attorno al vermut della casa e alle tapas fredde. A mezzogiorno, non la sera: è il ritmo locale."><b>La Vermutería</b> and <b>Café de Levante</b> build their whole thing around house vermouth and cold tapas. Midday, not evening, that is the local rhythm.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong data-it="Bottiglie per casa o per l'appartamento">Buying bottles for home or the apartment</strong>
+        <span data-it="Comprate direttamente nelle bodegas, oppure nei negozi gourmet del centro di Conil, che hanno vini gaditani e conserve di tonno. Per il 31: un fino en rama ghiacciato, un palo cortado e un PX per il dolce coprono tutto, dalla prima oliva all'ultimo acino.">Buy direct from the bodega shops, or from the gourmet shops in Conil's old town, which stock Cádiz wines and tuna conserves. For the 31st, a chilled en rama fino, a palo cortado and a PX for dessert covers everything from the first olive to the last grape.</span>
+      </div>
+      <a class="end-link" href="#" data-it="&larr; Torna al menu">&larr; Back to overview</a>
+    </section>
+  </section>
+
+  <!-- ============ PRACTICAL ============ -->
+  <section class="page" id="practical" hidden>
+    <div class="azulejo"></div>
+    <div class="page-head">
+      <p class="kicker">✅ Before you go</p>
+      <h2 data-it="Prenotazioni &amp; logistica">Bookings &amp; logistics</h2>
+      <p class="lede" data-it="Lista breve, da fare bene.">Short list, worth doing properly.</p>
+    </div>
+    <section class="content">
+      <ul class="plain">
+        <li data-it="&lt;b&gt;Prenotate adesso:&lt;/b&gt; gli stellati, le visite alle bodegas, un tavolo per tutto il gruppo ovunque tra il 30 dicembre e il 2 gennaio."><b>Book now:</b> any starred restaurant, the bodega tours, a table for the whole group anywhere between 30 December and 2 January.</li>
+        <li data-it="&lt;b&gt;Conil d'inverno:&lt;/b&gt; molti chiringuitos e locali notturni sono chiusi. Controllate Instagram o Google prima di uscire."><b>Conil in winter:</b> many beach bars and nightspots are closed. Check Instagram or Google before heading out.</li>
+        <li data-it="&lt;b&gt;Capodanno è in appartamento.&lt;/b&gt; La mattina del 31 giro al Mercado de Abastos di Conil (Calle Catadores 1) per il pesce, poi si cucina, si mangia, dodici acini a mezzanotte, cava. Niente taxi, niente logistica."><b>New Year's Eve is at the apartment.</b> Morning of the 31st, fish run at Conil's Mercado de Abastos (Calle Catadores 1), then cook, eat, twelve grapes at midnight, cava. No taxis, no logistics.</li>
+        <li data-it="&lt;b&gt;Spesa.&lt;/b&gt; Fate scorta entro la mattina del 31. Il 1° è perso."><b>Groceries.</b> Stock up by the morning of the 31st. The 1st is a write-off.</li>
+        <li data-it="&lt;b&gt;Permessi Grazalema&lt;/b&gt; circa un mese prima tramite la Junta de Andalucía o il centro visitatori di El Bosque."><b>Grazalema permits</b> about a month ahead through the Junta de Andalucía, or the El Bosque visitor centre.</li>
+        <li data-it="&lt;b&gt;Maree&lt;/b&gt; per le Calas de Roche e per correre a Castilnovo: si passa solo con la bassa marea."><b>Tide tables</b> for the Calas de Roche walk and the Castilnovo run: some stretches only pass at low water.</li>
+        <li data-it="&lt;b&gt;Telefonate sempre.&lt;/b&gt; Gli orari delle feste in Spagna sono una leggenda finché qualcuno non risponde. 25 dicembre, 1° e 6 gennaio: chiuso ovunque."><b>Call ahead on everything.</b> Holiday opening hours in Spain are a rumour until someone picks up the phone. Assume 25 December, 1 January and 6 January are closed everywhere.</li>
+      </ul>
+      <a class="end-link" href="#" data-it="&larr; Torna al menu">&larr; Back to overview</a>
+    </section>
+  </section>
+
+  <!-- ============ GROCERIES ============ -->
+  <section class="page" id="groceries" hidden>
+    <div class="azulejo"></div>
+    <div class="page-head">
+      <p class="kicker">🛒 Groceries</p>
+      <h2 data-it="La spesa per i primi giorni">Groceries for the first days</h2>
+      <p class="lede" data-it="&lt;b&gt;Solo un suggerimento, per ispirazione:&lt;/b&gt; nessun obbligo di comprare queste cose, prendete quello che vi va."><b>Just a suggestion, for inspiration:</b> nothing here is a must-buy, get whatever you feel like.</p>
+      <p class="lede" data-it="La spesa dell'arrivo: copre i primi giorni, più condimenti e basi di cucina per tutta la settimana. Il resto si compra strada facendo.">The arrival shop: enough for the first few days, plus condiments and kitchen basics for the whole week. Everything else we buy as we go.</p>
+    </div>
+    <section class="content">
+
+      <div class="note">
+        <strong data-it="Poche regole semplici">A few simple rules</strong>
+        <span data-it="Teniamo tutto in ordine e rispettiamo gli spazi comuni. Si cucina a turno, si fa la spesa a turno, si pulisce e si lavano i piatti a turno. Aiutiamoci e sarà divertente. Tutto qui. Ci vediamo in Spagna 🇪🇸">Let's keep everything tidy and respect the common areas. We cook in turns, we go shopping in turns, we clean and do the dishes in turns. Let's help each other out and it will be fun. That's it. See you in Spain 🇪🇸</span>
+      </div>
+
+      <h3 class="group" data-it="🍳 Colazione e brunch">🍳 Breakfast and brunch</h3>
+      <ul class="checklist cols">
+        <li data-it="24 uova">24 eggs</li>
+        <li data-it="3 baguette o pagnotte rustiche">3 baguettes or rustic loaves</li>
+        <li data-it="1 pane integrale a fette">1 sliced wholegrain loaf</li>
+        <li data-it="1,5 kg di pomodori, per il pan con tomate">1.5 kg tomatoes, for pan con tomate</li>
+        <li data-it="6 avocado">6 avocados</li>
+        <li data-it="2 kg di yogurt bianco, le vaschette grandi">2 kg natural yogurt, the big tubs</li>
+        <li data-it="1 kg di yogurt greco">1 kg Greek yogurt</li>
+        <li data-it="750 g di muesli o granola">750 g muesli or granola</li>
+        <li data-it="500 g di fiocchi d&#x27;avena">500 g oats</li>
+        <li data-it="6 L di latte">6 L milk</li>
+        <li data-it="2 L di latte d&#x27;avena o di mandorla">2 L oat or almond milk</li>
+        <li data-it="2,5 L di succo d&#x27;arancia">2.5 L orange juice</li>
+        <li data-it="500 g di caffè macinato (controllate prima la macchina: filtro, moka o capsule)">500 g ground coffee (check the machine first: filter, moka or capsules)</li>
+        <li data-it="1 confezione di caffè decaffeinato">1 pack decaf coffee</li>
+        <li data-it="Tè: 1 scatola nero, 1 verde, 1 tisana">Tea: 1 box black, 1 green, 1 herbal</li>
+        <li data-it="250 g di burro">250 g butter</li>
+        <li data-it="2 vasetti di marmellata">2 jars jam</li>
+        <li data-it="1 vasetto di miele">1 jar honey</li>
+        <li data-it="1 vasetto di burro d&#x27;arachidi o tahina">1 jar peanut butter or tahini</li>
+        <li data-it="1 spicchio di manchego">1 wedge manchego</li>
+        <li data-it="1 confezione di formaggio a fette">1 pack sliced cheese</li>
+        <li data-it="2,5 kg di banane">2.5 kg bananas</li>
+        <li data-it="2,5 kg di arance">2.5 kg oranges</li>
+        <li data-it="1 kg di mele">1 kg apples</li>
+        <li data-it="1 kg di pere">1 kg pears</li>
+        <li data-it="1 melone">1 melon</li>
+        <li data-it="2 vaschette di frutti di bosco">2 punnets berries</li>
+      </ul>
+      <h3 class="group" data-it="🥪 Pranzi veloci e spuntini">🥪 Easy lunch and snacks</h3>
+      <ul class="checklist cols">
+        <li data-it="2 tortillas de patatas pronte (ottime fredde, sfamano tutti)">2 ready-made tortillas de patatas (great cold, feeds a crowd)</li>
+        <li data-it="2 vaschette di hummus">2 tubs hummus</li>
+        <li data-it="2 vaschette di guacamole">2 tubs guacamole</li>
+        <li data-it="3 buste di insalata mista">3 bags mixed salad</li>
+        <li data-it="1 busta di rucola">1 bag rocket</li>
+        <li data-it="2 cetrioli">2 cucumbers</li>
+        <li data-it="4 peperoni">4 bell peppers</li>
+        <li data-it="2 cipolle rosse">2 red onions</li>
+        <li data-it="1 kg di carote">1 kg carrots</li>
+        <li data-it="2 confezioni di feta o queso fresco">2 packs feta or queso fresco</li>
+        <li data-it="2 mozzarelle">2 balls mozzarella</li>
+        <li data-it="3 lattine di ceci">3 cans chickpeas</li>
+        <li data-it="2 lattine di fagioli bianchi">2 cans white beans</li>
+        <li data-it="2 lattine di mais">2 cans sweetcorn</li>
+        <li data-it="5 lattine di tonno">5 cans tuna</li>
+        <li data-it="2 confezioni di piadine o tortillas">2 packs wraps or tortillas</li>
+        <li data-it="500 g di cous cous, per un&#x27;insalata in cinque minuti">500 g couscous, for a five-minute salad</li>
+      </ul>
+      <h3 class="group" data-it="🫒 Aperitivo">🫒 Aperitivo</h3>
+      <p class="lede" data-it="Ogni sera, più o meno dalle 7 alle 9. Quasi niente da cucinare. I pimientos de Padrón: cinque minuti in padella caldissima con olio e sale grosso.">Every evening, around 7 to 9. Most of it needs no cooking. The Padrón peppers take five minutes in a hot pan with olive oil and coarse salt.</p>
+      <ul class="checklist cols">
+        <li data-it="2 vaschette di olive, gordal e manzanilla">2 tubs olives, gordal and manzanilla</li>
+        <li data-it="2 confezioni di mandorle Marcona">2 packs Marcona almonds</li>
+        <li data-it="750 g di frutta secca mista">750 g mixed nuts</li>
+        <li data-it="500 g di pimientos de Padrón">500 g pimientos de Padrón</li>
+        <li data-it="2 confezioni di picos o grissini">2 packs picos or breadsticks</li>
+        <li data-it="2 confezioni di cracker">2 packs crackers</li>
+        <li data-it="2 buste di patatine">2 bags potato chips</li>
+        <li data-it="1 spicchio di manchego e 1 panetto di membrillo">1 wedge manchego and 1 block membrillo</li>
+        <li data-it="500 g di pomodorini">500 g cherry tomatoes</li>
+        <li data-it="1 vasetto di sottaceti o piparras">1 jar pickles or piparras</li>
+        <li data-it="1 L di salmorejo in bottiglia, si beve dal bicchiere">1 L bottled salmorejo, drink it from a glass</li>
+        <li data-it="500 g di albicocche secche o datteri">500 g dried apricots or dates</li>
+        <li data-it="3 tavolette di cioccolato fondente">3 bars dark chocolate</li>
+      </ul>
+      <h3 class="group" data-it="🍽️ Cena, prima sera">🍽️ Dinner, first night</h3>
+      <p class="lede" data-it="Due piatti separati, non un pentolone unico. Pasta con pomodoro e melanzane, poi patatas bravas con una grande insalata verde. Gazpacho per iniziare, se l&#x27;aperitivo non è già bastato.">Two separate dishes, not one big pot. Pasta with tomato and aubergine, then patatas bravas with a big green salad. Gazpacho to start, if the aperitivo has not already done the job.</p>
+      <ul class="checklist cols">
+        <li data-it="2 L di gazpacho in bottiglia">2 L bottled gazpacho</li>
+        <li data-it="1,5 kg di pasta">1.5 kg pasta</li>
+        <li data-it="3 melanzane">3 aubergines</li>
+        <li data-it="3 lattine di pelati da 400 g">3 cans peeled tomatoes, 400 g each</li>
+        <li data-it="2 teste d&#x27;aglio">2 heads garlic</li>
+        <li data-it="1 kg di cipolle">1 kg onions</li>
+        <li data-it="1 mazzetto di basilico fresco">1 bunch fresh basil</li>
+        <li data-it="1 spicchio di grana o simile">1 wedge grana or parmesan-style cheese</li>
+        <li data-it="1,5 kg di patate">1.5 kg potatoes</li>
+        <li data-it="1 vasetto di salsa brava">1 jar salsa brava</li>
+        <li data-it="1 vasetto di alioli">1 jar alioli</li>
+        <li data-it="1 kg di riso, cena di riserva">1 kg rice, backup dinner</li>
+      </ul>
+      <h3 class="group" data-it="🍷 Da bere">🍷 Drinks</h3>
+      <p class="lede" data-it="Acqua e ghiaccio: comprate più di quanto sembri sensato.">Water and ice: buy more than feels sensible.</p>
+      <ul class="checklist cols">
+        <li data-it="36 L di acqua naturale, 4 confezioni da sei bottiglie da 1,5 L">36 L still water, 4 packs of six 1.5 L bottles</li>
+        <li data-it="4 L di acqua frizzante">4 L sparkling water</li>
+        <li data-it="3 sacchi grandi di ghiaccio">3 big bags of ice</li>
+      </ul>
+      <h4 class="sub" data-it="Vino">Wine</h4>
+      <ul class="checklist cols">
+        <li data-it="5 bottiglie di Verdejo di Rueda">5 bottles Verdejo from Rueda</li>
+        <li data-it="2 bottiglie di Albariño">2 bottles Albariño</li>
+        <li data-it="3 bottiglie di rosato">3 bottles rosé</li>
+        <li data-it="3 bottiglie di Rioja crianza">3 bottles Rioja crianza</li>
+        <li data-it="3 bottiglie di cava">3 bottles cava</li>
+      </ul>
+      <h4 class="sub" data-it="Birra">Beer</h4>
+      <ul class="checklist cols">
+        <li data-it="36 birre, Cruzcampo o Alhambra, una cassa da 24 più una da 12">36 beers, Cruzcampo or Alhambra, a crate of 24 plus a 12-pack</li>
+        <li data-it="12 birre analcoliche, la 0,0 spagnola è davvero buona">12 alcohol-free beers, the Spanish 0,0 is genuinely good</li>
+      </ul>
+      <h4 class="sub" data-it="Drink locali e da aperitivo">Local and aperitivo drinks</h4>
+      <ul class="checklist cols">
+        <li data-it="2 bottiglie di fino o manzanilla, da Jerez">2 bottles fino or manzanilla sherry, from Jerez</li>
+        <li data-it="1 bottiglia di vermut rosso">1 bottle vermut rojo</li>
+        <li data-it="1 bottiglia di Campari">1 bottle Campari</li>
+        <li data-it="1 bottiglia di Aperol">1 bottle Aperol</li>
+      </ul>
+      <p class="lede" data-it="Il rebujito è quello di Siviglia: sherry, Sprite, menta, tanto ghiaccio. Spritz: Campari o Aperol con cava e soda. Il vermut va con ghiaccio, soda e un&#x27;oliva.">Rebujito is the Sevilla one: sherry, Sprite, mint, plenty of ice. Spritz: Campari or Aperol with cava and soda. Vermut goes over ice with soda and an olive.</p>
+      <h4 class="sub" data-it="Mixer e bibite">Mixers and soft drinks</h4>
+      <ul class="checklist cols">
+        <li data-it="5 L di Sprite o 7Up, per il rebujito">5 L Sprite or 7Up, for the rebujito</li>
+        <li data-it="2 L di soda o gaseosa">2 L soda or gaseosa</li>
+        <li data-it="2 L di Fanta al limone, per il tinto de verano con un rosso economico">2 L lemon Fanta, for tinto de verano with cheap red</li>
+        <li data-it="6 bottiglie di tonica o bitter analcolico">6 bottles tonic or bitter sin alcohol</li>
+        <li data-it="3 L di succo di frutta o tè freddo">3 L fruit juice or iced tea</li>
+        <li data-it="5 limoni">5 lemons</li>
+        <li data-it="4 lime">4 limes</li>
+        <li data-it="4 arance, per le fette">4 oranges, for slices</li>
+        <li data-it="2 mazzetti di menta fresca">2 bunches fresh mint</li>
+      </ul>
+      <h3 class="group" data-it="🧂 Condimenti e dispensa">🧂 Condiments and pantry</h3>
+      <ul class="checklist cols">
+        <li data-it="1 L di olio d&#x27;oliva, quello buono, in Spagna costa poco">1 L olive oil, buy the good one, in Spain it is cheap</li>
+        <li data-it="1 bottiglia di aceto di sherry">1 bottle sherry vinegar</li>
+        <li data-it="1 bottiglia di aceto balsamico">1 bottle balsamic</li>
+        <li data-it="1 pacco di sale fino e 1 di sale grosso, per i peperoncini">1 pack fine salt and 1 pack coarse salt, for the peppers</li>
+        <li data-it="1 macinapepe">1 black pepper grinder</li>
+        <li data-it="1 barattolo di pimentón, paprika affumicata">1 tin pimentón, smoked paprika</li>
+        <li data-it="1 barattolo di origano">1 jar oregano</li>
+        <li data-it="1 barattolo di peperoncino in fiocchi">1 jar chilli flakes</li>
+        <li data-it="1 kg di zucchero">1 kg sugar</li>
+        <li data-it="1 vasetto di senape">1 jar mustard</li>
+        <li data-it="1 vasetto di maionese">1 jar mayo</li>
+        <li data-it="1 bottiglia di ketchup">1 bottle ketchup</li>
+      </ul>
+      <h3 class="group" data-it="🧻 Cucina">🧻 Kitchen basics</h3>
+      <ul class="checklist cols">
+        <li data-it="2 rotoli di sacchi per l&#x27;immondizia">2 rolls bin bags</li>
+        <li data-it="1 flacone di detersivo per piatti">1 bottle dish soap</li>
+        <li data-it="1 confezione di spugne">1 pack sponges</li>
+        <li data-it="1 scatola di pastiglie per lavastoviglie">1 box dishwasher tablets</li>
+        <li data-it="4 rotoli di carta da cucina">4 rolls kitchen paper</li>
+        <li data-it="2 confezioni di tovaglioli">2 packs napkins</li>
+        <li data-it="1 rotolo di alluminio">1 roll aluminium foil</li>
+        <li data-it="1 rotolo di pellicola">1 roll cling film</li>
+        <li data-it="Filtri per il caffè, solo se servono alla macchina">Coffee filters, only if the machine needs them</li>
+      </ul>
+      <h3 class="group" data-it="🔁 Per la spesa di metà settimana">🔁 For the mid-week shop</h3>
+      <ul class="checklist cols">
+        <li data-it="Pane fresco, da comprare ogni giorno">Fresh bread, buy it daily</li>
+        <li data-it="Pesce o carne freschi per le cene di gruppo">Fresh fish or meat for the group dinners</li>
+        <li data-it="Altra frutta e verdura">More fruit and vegetables</li>
+        <li data-it="Altro ghiaccio e acqua">More ice and water</li>
+        <li data-it="Quello che è finito prima, di solito la birra">Whatever went first, usually the beer</li>
+      </ul>
+
+      <a class="end-link" href="#" data-it="&larr; Torna al menu">&larr; Back to overview</a>
+    </section>
+  </section>
+
+</div>
+
+<script>
+  var pages = document.querySelectorAll('.page');
+  var backBtn = document.getElementById('backBtn');
+  function route(){
+    var hash = location.hash.replace('#','') || 'home';
+    var found = false;
+    pages.forEach(function(p){
+      var match = p.id === hash;
+      p.hidden = !match;
+      if(match) found = true;
+    });
+    if(!found){ document.getElementById('home').hidden = false; hash = 'home'; }
+    backBtn.style.display = (hash === 'home') ? 'none' : '';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+</script>
+
+<script>
+  // ---------- theme toggle (dark / light) ----------
+  (function(){
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var stored = null;
+    try { stored = localStorage.getItem('lb-theme'); } catch(e){}
+    var current = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    function apply(theme){
+      current = theme;
+      root.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+    apply(current);
+
+    btn.addEventListener('click', function(){
+      apply(current === 'dark' ? 'light' : 'dark');
+      try { localStorage.setItem('lb-theme', current); } catch(e){}
+    });
+  })();
+
+  // ---------- language toggle (EN / IT) ----------
+  (function(){
+    var root = document.documentElement;
+    var btn = document.getElementById('langToggle');
+    var nodes = document.querySelectorAll('[data-it]');
+    var stored = null;
+    try { stored = localStorage.getItem('lb-lang'); } catch(e){}
+    var current = stored || 'en';
+
+    // capture the original English markup once, before any swap
+    nodes.forEach(function(el){
+      if(!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+    });
+
+    function apply(lang){
+      current = lang;
+      nodes.forEach(function(el){
+        el.innerHTML = lang === 'it' ? el.getAttribute('data-it') : el.getAttribute('data-en');
+      });
+      root.setAttribute('lang', lang);
+      btn.textContent = lang === 'it' ? '🇬🇧' : '🇮🇹';
+    }
+    apply(current);
+
+    btn.addEventListener('click', function(){
+      apply(current === 'it' ? 'en' : 'it');
+      try { localStorage.setItem('lb-lang', current); } catch(e){}
+    });
+  })();
+</script>
+
+<script>
+  (function(){
+    // 2027-01-01T00:00:00 in Sevilla/Madrid time = 2026-12-31T23:00:00 UTC (CET, UTC+1, no DST in January)
+    var target = new Date("2026-12-31T23:00:00Z").getTime();
+    var elD = document.getElementById('cdD');
+    var elH = document.getElementById('cdH');
+    var elM = document.getElementById('cdM');
+    var elS = document.getElementById('cdS');
+    var inner = document.getElementById('cdInner');
+    var timer = null;
+    var fired = false;
+
+    function pad(n){ n = Math.max(0,n); return n < 10 ? '0'+n : ''+n; }
+
+    function launchConfetti(){
+      var colors = ['#e2481b','#0e8f92','#f2a71e','#e0417c','#c9860f'];
+      var layer = document.createElement('div');
+      layer.className = 'confetti-layer';
+      document.body.appendChild(layer);
+      for(var i=0;i<130;i++){
+        var p = document.createElement('span');
+        p.className = 'confetti-piece';
+        p.style.left = (Math.random()*100)+'vw';
+        p.style.background = colors[Math.floor(Math.random()*colors.length)];
+        var dur = 2.4 + Math.random()*2.6;
+        p.style.animationDuration = dur+'s';
+        p.style.animationDelay = (Math.random()*0.7)+'s';
+        var size = (6+Math.random()*7)+'px';
+        p.style.width = size; p.style.height = size;
+        layer.appendChild(p);
+      }
+      setTimeout(function(){ layer.remove(); }, 6500);
+    }
+
+    function celebrate(fireConfetti){
+      inner.innerHTML = '<span class="cd-done">🎉 ¡Feliz Año Nuevo! Happy New Year! 🎉</span>';
+      if(fireConfetti && !fired){ fired = true; launchConfetti(); }
+    }
+
+    function tick(){
+      var diff = target - Date.now();
+      if(diff <= 0){
+        if(timer) clearInterval(timer);
+        celebrate(true);
+        return;
+      }
+      var totalSec = Math.floor(diff/1000);
+      var days = Math.floor(totalSec/86400);
+      var hours = Math.floor((totalSec%86400)/3600);
+      var mins = Math.floor((totalSec%3600)/60);
+      var secs = totalSec%60;
+      elD.textContent = days;
+      elH.textContent = pad(hours);
+      elM.textContent = pad(mins);
+      elS.textContent = pad(secs);
+    }
+
+    if(target - Date.now() <= 0){
+      celebrate(false);
+    } else {
+      tick();
+      timer = setInterval(tick, 1000);
+    }
+  })();
+</script>
+
+</body>
+</html>
