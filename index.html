@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Conil &amp; Cádiz, New Year 2026</title>
+<meta name="claude:search" content="A bilingual English and Italian travel guide for a New Year trip to Conil and the Cádiz coast in Andalusia. Pick a topic tile to read about surf and hikes, restaurants, aperitivo bars, villages, sherry bodegas, local history and a tickable grocery list. Retro Andalusian poster style with azulejo stripes, a sunburst hero and a live countdown to midnight. A trip planner or holiday handbook.">
+<meta name="theme-color" content="#fffaef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241a11" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,6 +26,7 @@
     --pink:#e0417c;
     --pink-soft:#fadbe7;
     --gold:#c9860f;
+    --stick:110px;              /* measured height of the sticky bars, set in JS */
     box-sizing:border-box;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
@@ -62,7 +66,7 @@
     --gold:#f0c15c;
   }
   *,*::before,*::after{box-sizing:inherit}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:auto}
   body{
     margin:0;
     background:var(--white);
@@ -71,9 +75,16 @@
     font-size:16px;
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
   .wrap{max-width:860px;margin:0 auto}
   .pad{padding:0 18px 72px}
+
+  /* one visible focus ring for the whole page */
+  a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+    outline:3px solid var(--sea);outline-offset:3px;border-radius:6px
+  }
+  .page:focus{outline:none}
 
   /* azulejo strip — the recurring Andalusian tile motif */
   .azulejo{
@@ -113,9 +124,10 @@
   h1{
     font-family:"Bebas Neue",Georgia,sans-serif;
     font-weight:400;text-transform:uppercase;
-    font-size:clamp(46px,14vw,80px);
+    font-size:clamp(44px,13vw,80px);
     line-height:.92;margin:0 0 14px;letter-spacing:.01em;
     text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--sea);
+    overflow-wrap:break-word;
   }
   .sub{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:52ch;font-weight:500}
   .facts{display:flex;flex-wrap:wrap;gap:8px}
@@ -140,9 +152,10 @@
     text-transform:uppercase;letter-spacing:.06em;color:var(--ink);
     margin:36px 0 14px
   }
-  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;margin:0;padding:0}
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+  @media(max-width:359px){.tiles{grid-template-columns:1fr}}
   .tile{
-    display:block;text-decoration:none;color:var(--ink);
+    display:flex;flex-direction:column;text-decoration:none;color:var(--ink);
     background:var(--surface);border:2px solid var(--ink);border-radius:14px;
     padding:16px 14px 15px;position:relative;
     transition:transform .12s ease,box-shadow .12s ease;
@@ -151,31 +164,47 @@
   .tile.c-sea{box-shadow:5px 5px 0 var(--sea)}
   .tile.c-ochre{box-shadow:5px 5px 0 var(--ochre)}
   .tile.c-pink{box-shadow:5px 5px 0 var(--pink)}
+  .tile:hover{transform:translate(-2px,-2px)}
+  .tile.c-terracotta:hover{box-shadow:7px 7px 0 var(--terracotta)}
+  .tile.c-sea:hover{box-shadow:7px 7px 0 var(--sea)}
+  .tile.c-ochre:hover{box-shadow:7px 7px 0 var(--ochre)}
+  .tile.c-pink:hover{box-shadow:7px 7px 0 var(--pink)}
   .tile:active{transform:translate(4px,4px);box-shadow:0 0 0 transparent}
-  .tile-ic{font-size:26px;display:block;margin-bottom:10px}
+  .tile-ic{
+    font-size:21px;line-height:1;margin-bottom:11px;
+    width:42px;height:42px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:transform .12s ease
+  }
+  .c-terracotta .tile-ic{background:var(--terracotta-soft)}
+  .c-sea .tile-ic{background:var(--sea-soft)}
+  .c-ochre .tile-ic{background:var(--ochre-soft)}
+  .c-pink .tile-ic{background:var(--pink-soft)}
+  .tile:hover .tile-ic{transform:scale(1.08) rotate(-4deg)}
   .tile-t{
     font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:22px;
-    display:block;margin-bottom:3px;letter-spacing:.02em;text-transform:uppercase
+    display:block;margin-bottom:3px;letter-spacing:.02em;text-transform:uppercase;
+    line-height:1.05
   }
   .tile-d{font-size:12.5px;color:var(--muted);display:block;line-height:1.4;font-weight:500}
   .tile-go{
     font-family:"Space Mono",monospace;
     font-size:11px;color:var(--terracotta);font-weight:700;
-    text-transform:uppercase;letter-spacing:.05em;margin-top:10px;display:block
+    text-transform:uppercase;letter-spacing:.05em;margin-top:auto;padding-top:10px;display:block
   }
 
   /* ---------- category page ---------- */
   .page-head{padding:18px 18px 4px}
   .page-head .kicker{margin-bottom:8px}
   .page-head h2{
-    font-family:"Bebas Neue",sans-serif;font-size:42px;font-weight:400;
+    font-family:"Bebas Neue",sans-serif;font-size:clamp(32px,9vw,42px);font-weight:400;
     text-transform:uppercase;letter-spacing:.01em;
     margin:0 0 6px;line-height:.95;
     text-shadow:2px 2px 0 var(--ochre)
   }
   .lede{color:var(--muted);font-size:15px;margin:0 0 6px;max-width:56ch}
 
-  section.content{padding:22px 18px 0}
+  section.content{padding:22px 18px 72px}
   h3.group{
     font-family:"Space Mono",monospace;
     font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
@@ -189,7 +218,11 @@
     background:var(--surface);border:1.5px solid var(--line);
     border-left:5px solid var(--terracotta);
     border-radius:4px 12px 12px 4px;
-    padding:16px 17px;margin-bottom:12px
+    padding:16px 17px;margin-bottom:12px;
+    transition:transform .14s ease,border-color .14s ease
+  }
+  @media(hover:hover){
+    .card:hover{transform:translateY(-2px)}
   }
   /* match each page's card side-bar to its tile color on the overview */
   #sport .card, #sherry .card{border-left-color:var(--terracotta)}
@@ -201,24 +234,43 @@
   #practical .note{border-color:var(--pink)}
   .card h4{
     font-size:16px;margin:0 0 3px;font-weight:700;
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;
+    overflow-wrap:anywhere
   }
   .card p{margin:0;font-size:14.5px;color:var(--muted)}
   .tag{
     font-family:"Space Mono",monospace;
     font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
     color:var(--terracotta);background:var(--surface);border:1.3px solid var(--terracotta);
-    border-radius:4px;padding:2px 7px;position:relative;top:-1px
+    border-radius:4px;padding:2px 7px;position:relative;top:-1px;
+    white-space:nowrap
   }
   .tag.sea{color:var(--sea);border-color:var(--sea)}
   .tag.ochre{color:var(--gold);border-color:var(--gold)}
   .tag.star{color:var(--gold);background:transparent;border:1.3px solid var(--gold)}
   .tag.skip{color:var(--muted);border-color:var(--muted)}
-  .card p.addr{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--sea);margin:2px 0 7px;line-height:1.4}
+  .card p.addr{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--sea);margin:2px 0 7px;line-height:1.4;overflow-wrap:anywhere}
   .dist{font-size:12.5px;color:var(--muted);font-weight:400}
 
-  .grid{display:grid;gap:12px}
-  @media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+  /* tap through to Google Maps */
+  .maplink{
+    font-family:"Space Mono",monospace;
+    font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--sea);background:var(--sea-soft);
+    border:1.3px solid transparent;border-radius:999px;
+    padding:3px 9px 3px 7px;text-decoration:none;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:4px;
+    transition:border-color .12s ease,transform .12s ease
+  }
+  .maplink:hover{border-color:var(--sea);transform:translateY(-1px)}
+  .maplink::before{content:"◎";font-size:11px;line-height:1}
+  h4 .maplink{margin-left:auto}
+  li .maplink{margin-left:8px;position:relative;top:-1px}
+
+  .grid{display:grid;gap:12px;align-items:start}
+  @media(min-width:640px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .grid .card{margin-bottom:0}
+  .grid + h3.group{margin-top:28px}
 
   ul.plain{list-style:none;margin:0;padding:0}
   ul.plain li{
@@ -228,54 +280,60 @@
   ul.plain b{color:var(--ink);font-weight:600}
 
   footer{
-    margin-top:44px;padding:22px 18px 0;border-top:1.5px dashed var(--line);
+    margin-top:44px;padding:22px 0 0;border-top:1.5px dashed var(--line);
     font-size:13px;color:var(--muted)
   }
 
-  /* ---------- toolbar (lang + theme toggles) ---------- */
-  .toolbar{
-    position:sticky;top:env(safe-area-inset-top,0px);z-index:42;
-    background:var(--surface);border-bottom:1.5px dashed var(--line);
-    display:flex;justify-content:flex-end;align-items:center;gap:8px;
-    padding:5px 14px;
-  }
-  .toggle-btn{
-    width:28px;height:28px;border-radius:999px;border:1.5px solid var(--ink);
-    background:var(--surface);color:var(--ink);font-size:13px;
-    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-    font-family:"Space Mono",monospace;font-weight:700;padding:0;
-    box-shadow:2px 2px 0 var(--terracotta);
-    transition:transform .1s ease,box-shadow .1s ease;
-  }
-  .toggle-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 transparent}
-
-  /* ---------- countdown bar ---------- */
+  /* ---------- the one sticky bar: countdown + language + theme ---------- */
   .countdown-bar{
-    position:sticky;top:calc(39px + env(safe-area-inset-top,0px));z-index:40;
-    background:#20140b;border-bottom:2px solid var(--ochre);
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:42;
+    background:#20140b;border-bottom:2px solid rgba(242,167,30,.3);
   }
   .cd-inner{
-    max-width:860px;margin:0 auto;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;
-    gap:3px;padding:8px 14px;
+    max-width:860px;margin:0 auto;display:flex;
+    align-items:center;justify-content:space-between;
+    gap:10px;padding:6px 14px;
+  }
+  .cd-clock{
+    display:flex;flex-direction:column;align-items:flex-start;
+    gap:0;min-width:0;flex:1 1 auto
+  }
+  @media(min-width:560px){.cd-clock{flex-direction:row;align-items:baseline;gap:12px}}
+  .cd-tools{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .toggle-btn{
+    width:31px;height:31px;border-radius:999px;
+    border:1.5px solid rgba(242,167,30,.5);
+    background:rgba(255,255,255,.05);color:#fdf6e6;font-size:14px;
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+    padding:0;line-height:1;
+    transition:transform .12s ease,background .12s ease,border-color .12s ease;
+  }
+  .toggle-btn:hover{background:rgba(255,255,255,.13);border-color:var(--ochre)}
+  .toggle-btn:active{transform:scale(.9)}
+  /* reading progress, riding the bottom edge of the bar */
+  .cd-progress{
+    position:absolute;left:0;bottom:-2px;height:2px;width:0;
+    background:var(--ochre);transition:width .1s linear;will-change:width
   }
   .cd-cap{
     font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.07em;
-    text-transform:uppercase;color:var(--ochre);font-weight:700;text-align:center
+    text-transform:uppercase;color:var(--ochre);font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%
   }
   .cd-nums{
     font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.02em;
-    display:inline-flex;align-items:baseline;gap:2px;color:#fdf6e6
+    display:inline-flex;align-items:baseline;color:#fdf6e6;line-height:1.1
   }
-  .cd-nums b{font-weight:400}
+  .cd-nums b{font-weight:400;font-variant-numeric:tabular-nums}
   .cd-nums i{
     font-family:"Space Mono",monospace;font-style:normal;font-size:10.5px;
-    color:var(--ochre);margin-right:9px
+    color:var(--ochre);margin:0 9px 0 2px
   }
   .cd-nums i:last-child{margin-right:0}
   .cd-done{
     font-family:"Bebas Neue",sans-serif;font-size:21px;letter-spacing:.02em;
-    text-transform:uppercase;color:var(--ochre);padding:2px 0;display:inline-block
+    text-transform:uppercase;color:var(--ochre);padding:2px 0;display:inline-block;
+    text-align:center
   }
 
   /* ---------- confetti ---------- */
@@ -291,7 +349,7 @@
 
   /* ---------- back button ---------- */
   .back-btn{
-    position:sticky;top:calc(99px + env(safe-area-inset-top,0px));z-index:30;
+    position:sticky;top:calc(var(--stick) + 10px + env(safe-area-inset-top,0px));z-index:35;
     display:inline-flex;align-items:center;gap:6px;
     margin:14px 0 0 18px;
     background:var(--surface);color:var(--ink);border:2px solid var(--ink);
@@ -302,58 +360,108 @@
   }
   .back-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 transparent}
   .back-btn:hover{border-color:var(--terracotta);color:var(--terracotta)}
+  .back-btn[hidden]{display:none}
 
   .end-link{
-    display:inline-block;margin:30px 18px 0;font-size:13.5px;font-weight:700;
+    display:inline-block;margin:30px 0 0;font-size:13.5px;font-weight:700;
     color:var(--terracotta);text-decoration:none;font-family:"Space Mono",monospace;
     text-transform:uppercase;letter-spacing:.02em;
+    border-bottom:2px solid transparent;padding-bottom:2px;
   }
+  .end-link:hover{border-bottom-color:var(--terracotta)}
 
+  /* ---------- checklist (tap to tick, saved on this device) ---------- */
   .checklist{list-style:none;margin:0 0 4px;padding:0}
   .checklist li{
-    font-size:14.5px;line-height:1.45;padding:7px 0 7px 24px;border-bottom:1px solid var(--line);
-    color:var(--ink);display:block;position:relative;break-inside:avoid;overflow-wrap:anywhere
+    font-size:14.5px;line-height:1.45;padding:7px 0 7px 26px;border-bottom:1px solid var(--line);
+    color:var(--ink);display:block;position:relative;break-inside:avoid;overflow-wrap:anywhere;
+    cursor:pointer;-webkit-user-select:none;user-select:none;
+    transition:color .12s ease,opacity .12s ease;
   }
   .checklist li:last-child{border-bottom:0}
-  .checklist li::before{content:"☐";color:var(--terracotta);position:absolute;left:0;top:7px}
+  .checklist li::before{
+    content:"☐";color:var(--terracotta);position:absolute;left:0;top:7px;
+    font-size:15px;line-height:1.45
+  }
+  .checklist li:hover::before{color:var(--sea)}
+  .checklist li.done{color:var(--muted);opacity:.65;text-decoration:line-through;text-decoration-color:var(--line)}
+  .checklist li.done::before{content:"☑";color:var(--sea)}
   @media(min-width:640px){.checklist.cols{column-count:2;column-gap:28px}}
+
+  .tick-bar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+    margin:0 0 4px
+  }
+  .tick-reset{
+    font-family:"Space Mono",monospace;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.04em;
+    background:var(--surface);color:var(--terracotta);
+    border:1.3px solid var(--terracotta);border-radius:999px;
+    padding:3px 10px;cursor:pointer
+  }
+  .tick-reset:hover{background:var(--terracotta-soft)}
+
   h4.sub{
     font-family:"Space Mono",monospace;
     font-size:12.5px;font-weight:700;color:var(--surface);background:var(--sea);
-    display:inline-block;padding:3px 9px;border-radius:3px;
+    display:table;padding:3px 9px;border-radius:3px;
     margin:16px 0 6px;text-transform:uppercase;letter-spacing:.03em
   }
-  h4.sub{display:table}
   #groceries h3.group{display:table}
 
   .page[hidden]{display:none}
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.001ms !important;animation-iteration-count:1 !important;
+      transition-duration:.001ms !important
+    }
+  }
+
+  /* ---------- print: the whole guide, flat ---------- */
+  @media print{
+    .countdown-bar,.back-btn,.end-link,.azulejo,.scallop,.tick-bar,.maplink{display:none !important}
+    .page[hidden]{display:block !important}
+    body{background:#fff;color:#000;font-size:11pt}
+    .card{break-inside:avoid;box-shadow:none}
+    .tile{box-shadow:none}
+    h1,.page-head h2{text-shadow:none}
+    .hero-wrap{background:none}
+    section.content{padding-bottom:18px}
+  }
 </style>
 </head>
 <body>
 
-<div class="toolbar">
-  <button id="langToggle" class="toggle-btn" type="button" aria-label="Cambia lingua / Switch language" title="ITA / ENG">🇮🇹</button>
-  <button id="themeToggle" class="toggle-btn" type="button" aria-label="Cambia tema / Switch theme" title="Dark / Light">🌙</button>
-</div>
-
 <div class="countdown-bar" id="countdownBar">
-  <div class="cd-inner" id="cdInner">
-    <span class="cd-cap" data-it="🎆 Conto alla rovescia a mezzanotte">🎆 Countdown to midnight</span>
-    <span class="cd-nums" id="cdNums">
-      <b id="cdD">--</b><i>d</i>
-      <b id="cdH">--</b><i>h</i>
-      <b id="cdM">--</b><i>m</i>
-      <b id="cdS">--</b><i>s</i>
-    </span>
+  <div class="cd-inner">
+    <div class="cd-clock" id="cdInner">
+      <span class="cd-cap" data-it="🎆 Conto alla rovescia a mezzanotte">🎆 Countdown to midnight</span>
+      <span class="cd-nums" id="cdNums" aria-live="off">
+        <b id="cdD">--</b><i>d</i>
+        <b id="cdH">--</b><i>h</i>
+        <b id="cdM">--</b><i>m</i>
+        <b id="cdS">--</b><i>s</i>
+      </span>
+    </div>
+    <div class="cd-tools">
+      <button id="langToggle" class="toggle-btn" type="button" aria-label="Cambia lingua / Switch language" title="ITA / ENG">🇮🇹</button>
+      <button id="themeToggle" class="toggle-btn" type="button" aria-label="Cambia tema / Switch theme" title="Dark / Light">🌙</button>
+    </div>
   </div>
+  <div class="cd-progress" id="cdProgress" aria-hidden="true"></div>
 </div>
 
-<button id="backBtn" class="back-btn" onclick="location.hash=''" hidden data-it="&larr; Torna al menu">&larr; Back to overview</button>
+<button id="backBtn" class="back-btn" type="button" hidden data-it="&larr; Torna al menu">&larr; Back to overview</button>
 
 <div class="wrap">
 
   <!-- ============ HOME ============ -->
-  <section class="page" id="home">
+  <section class="page" id="home" tabindex="-1">
 
     <div class="hero-wrap">
       <svg class="hero-art" viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A retro-poster sunburst over the waves and whitewashed rooftops of the Cádiz coast">
@@ -414,49 +522,49 @@
       <h2 class="section-title" data-it="Scegli un argomento">Pick a topic</h2>
       <nav class="tiles" aria-label="Sections">
         <a class="tile c-terracotta" href="#sport">
-          <span class="tile-ic">🏄</span>
+          <span class="tile-ic" aria-hidden="true">🏄</span>
           <span class="tile-t" data-it="Sport">Sport</span>
           <span class="tile-d" data-it="Surf a El Palmar, scogliere, yoga">Surf at El Palmar, cliff walks, yoga</span>
           <span class="tile-go" data-it="Apri →">Open →</span>
         </a>
         <a class="tile c-sea" href="#food">
-          <span class="tile-ic">🍽️</span>
+          <span class="tile-ic" aria-hidden="true">🍽️</span>
           <span class="tile-t" data-it="Ristoranti">Restaurants</span>
           <span class="tile-d" data-it="Tonno di almadraba, dalla spiaggia al Michelin">Almadraba tuna, beach to Michelin</span>
           <span class="tile-go" data-it="Apri →">Open →</span>
         </a>
         <a class="tile c-ochre" href="#aperitivo">
-          <span class="tile-ic">🍸</span>
+          <span class="tile-ic" aria-hidden="true">🍸</span>
           <span class="tile-t" data-it="Aperitivo">Aperitivo</span>
           <span class="tile-d" data-it="Patii, piazze, drink al tramonto">Patios, plazas, sunset drinks</span>
           <span class="tile-go" data-it="Apri →">Open →</span>
         </a>
         <a class="tile c-pink" href="#villages">
-          <span class="tile-ic">🏘️</span>
+          <span class="tile-ic" aria-hidden="true">🏘️</span>
           <span class="tile-t" data-it="Paesi &amp; shopping">Villages &amp; shops</span>
           <span class="tile-d" data-it="Conil, Vejer, Cádiz">Conil, Vejer, Cádiz</span>
           <span class="tile-go" data-it="Apri →">Open →</span>
         </a>
         <a class="tile c-terracotta" href="#sherry">
-          <span class="tile-ic">🍷</span>
+          <span class="tile-ic" aria-hidden="true">🍷</span>
           <span class="tile-t" data-it="Sherry &amp; vermut">Sherry &amp; vermut</span>
           <span class="tile-d" data-it="Bodegas a Jerez, degustazioni">Jerez bodegas, tastings</span>
           <span class="tile-go" data-it="Apri →">Open →</span>
         </a>
         <a class="tile c-sea" href="#culture">
-          <span class="tile-ic">🎭</span>
+          <span class="tile-ic" aria-hidden="true">🎭</span>
           <span class="tile-t" data-it="Storia &amp; cultura">History &amp; culture</span>
           <span class="tile-d" data-it="3000 anni, tonno, vento e flamenco">3,000 years, tuna, wind and flamenco</span>
           <span class="tile-go" data-it="Apri →">Open →</span>
         </a>
         <a class="tile c-ochre" href="#groceries">
-          <span class="tile-ic">🛒</span>
+          <span class="tile-ic" aria-hidden="true">🛒</span>
           <span class="tile-t" data-it="Spesa">Groceries</span>
           <span class="tile-d" data-it="Idee per la spesa dei primi giorni, solo come spunto">First-days shopping ideas, just for inspiration</span>
           <span class="tile-go" data-it="Apri →">Open →</span>
         </a>
         <a class="tile c-pink" href="#practical">
-          <span class="tile-ic">✅</span>
+          <span class="tile-ic" aria-hidden="true">✅</span>
           <span class="tile-t" data-it="Prima di partire">Before you go</span>
           <span class="tile-d" data-it="Prenotazioni, permessi, logistica">Bookings, permits, logistics</span>
           <span class="tile-go" data-it="Apri →">Open →</span>
@@ -470,7 +578,7 @@
   </section>
 
   <!-- ============ SPORT ============ -->
-  <section class="page" id="sport" hidden>
+  <section class="page" id="sport" tabindex="-1" hidden>
     <div class="azulejo"></div>
     <div class="page-head">
       <p class="kicker">🏄 Sport</p>
@@ -493,7 +601,7 @@
       <h3 class="group" data-it="A piedi">On foot</h3>
       <div class="grid two">
         <div class="card">
-          <h4 data-it="Calas de Roche">Calas de Roche <span class="dist">from the door</span></h4>
+          <h4 data-it="Calas de Roche &lt;span class=&quot;dist&quot;&gt;da casa&lt;/span&gt;">Calas de Roche <span class="dist">from the door</span></h4>
           <p data-it="Uscite di casa e andate verso nord lungo le scogliere: Cala del Aceite, le calette di Roche, il faro di Roche. Circa 6 km a tratta, facile. Alcune calette si collegano solo con la bassa marea, controllate le maree.">Out of the door and north along the cliffs: Cala del Aceite, the Roche coves, the Faro de Roche lighthouse. About 6 km one way, easy. Some coves only connect at low tide, so check the tides.</p>
         </div>
         <div class="card">
@@ -501,7 +609,7 @@
           <p data-it="Verso sud: la spiaggia selvaggia di Castilnovo con la sua torre, fino a El Palmar. Chilometri di sabbia piatta e compatta con la bassa marea, perfetta per correre.">South instead: the wild Castilnovo beach and its watchtower, all the way toward El Palmar. Kilometres of flat, hard sand at low tide, made for running.</p>
         </div>
         <div class="card">
-          <h4 data-it="Scogliere di Barbate">Barbate cliff walk <span class="dist">25 min</span></h4>
+          <h4 data-it="Scogliere di Barbate &lt;span class=&quot;dist&quot;&gt;25 min&lt;/span&gt;">Barbate cliff walk <span class="dist">25 min</span></h4>
           <p data-it="Da Hierbabuena a Caños de Meca su scogliere di 100 m, passando per la Torre del Tajo. Circa 7 km, due ore, facile, senza permesso. La miglior passeggiata costiera della zona.">Hierbabuena beach to Caños de Meca along 100 m cliffs, past the Torre del Tajo. About 7 km and two hours, easy, no permit. The best coastal walk in the area by a distance.</p>
         </div>
         <div class="card">
@@ -527,6 +635,7 @@
         </div>
       </div>
 
+      <h3 class="group" data-it="Altro">Also</h3>
       <ul class="plain">
         <li data-it="&lt;b&gt;Cavalli&lt;/b&gt; in spiaggia a El Palmar, 10 minuti."><b>Horse riding</b> on the beach at El Palmar, 10 minutes away.</li>
         <li data-it="&lt;b&gt;Paddle board&lt;/b&gt; nel canale di Sancti Petri, 30 minuti, molto più calmo dell'oceano aperto."><b>Paddle board</b> in the Sancti Petri channel, 30 minutes, far calmer than the open Atlantic.</li>
@@ -537,7 +646,7 @@
   </section>
 
   <!-- ============ FOOD ============ -->
-  <section class="page" id="food" hidden>
+  <section class="page" id="food" tabindex="-1" hidden>
     <div class="azulejo"></div>
     <div class="page-head">
       <p class="kicker">🍽️ Restaurants</p>
@@ -634,6 +743,7 @@
         </div>
       </div>
 
+      <h3 class="group" data-it="Classici di Cádiz">Cádiz classics</h3>
       <ul class="plain">
         <li data-it="&lt;b&gt;Casa Manteca&lt;/b&gt;, Cádiz. Chicharrones sulla carta oleata, fino ghiacciato, zero pretese."><b>Casa Manteca</b>, Cádiz. Chicharrones on waxed paper, a cold fino, zero pretension.</li>
         <li data-it="&lt;b&gt;Freiduría Las Flores&lt;/b&gt;, Cádiz. Pesce fritto nel cono di carta, la religione locale."><b>Freiduría Las Flores</b>, Cádiz. Fried fish in a paper cone, the local religion.</li>
@@ -645,7 +755,7 @@
   </section>
 
   <!-- ============ APERITIVO ============ -->
-  <section class="page" id="aperitivo" hidden>
+  <section class="page" id="aperitivo" tabindex="-1" hidden>
     <div class="azulejo"></div>
     <div class="page-head">
       <p class="kicker">🍸 Aperitivo</p>
@@ -657,7 +767,7 @@
       <h3 class="group" data-it="Sotto casa — Fontanilla">On your doorstep — Fontanilla</h3>
       <div class="grid two">
         <div class="card">
-          <h4 data-it="Tramonto sulla Fontanilla">Fontanilla sunset <span class="dist">your beach</span></h4>
+          <h4 data-it="Tramonto sulla Fontanilla &lt;span class=&quot;dist&quot;&gt;la vostra spiaggia&lt;/span&gt;">Fontanilla sunset <span class="dist">your beach</span></h4>
           <p data-it="Il sole cala sull'Atlantico proprio davanti a voi. Portate qualcosa di freddo. Gratis, e migliore di quasi tutti i bar.">The sun drops into the Atlantic right in front of you. Bring something cold. Free, and better than most bars.</p>
         </div>
         <div class="card">
@@ -719,7 +829,7 @@
   </section>
 
   <!-- ============ VILLAGES ============ -->
-  <section class="page" id="villages" hidden>
+  <section class="page" id="villages" tabindex="-1" hidden>
     <div class="azulejo"></div>
     <div class="page-head">
       <p class="kicker">🏘️ Villages &amp; shops</p>
@@ -774,7 +884,7 @@
   </section>
 
   <!-- ============ SHERRY ============ -->
-  <section class="page" id="sherry" hidden>
+  <section class="page" id="sherry" tabindex="-1" hidden>
     <div class="azulejo"></div>
     <div class="page-head">
       <p class="kicker">🍷 Sherry &amp; vermut</p>
@@ -804,7 +914,7 @@
           <p data-it="Specialisti della Manzanilla, con l'unico museo della Manzanilla al mondo. Tour e degustazione circa 21 €. Abbinate al pranzo a Bajo de Guía.">Manzanilla specialists with the only Manzanilla museum in the world. Tour and tasting around €21. Combine with lunch at Bajo de Guía.</p>
         </div>
         <div class="card">
-          <h4 data-it="Vermut a Cádiz">Vermut in Cádiz <span class="dist">45 min</span></h4>
+          <h4 data-it="Vermut a Cádiz &lt;span class=&quot;dist&quot;&gt;45 min&lt;/span&gt;">Vermut in Cádiz <span class="dist">45 min</span></h4>
           <p data-it="&lt;b&gt;La Vermutería&lt;/b&gt; e &lt;b&gt;Café de Levante&lt;/b&gt; ruotano tutto attorno al vermut della casa e alle tapas fredde. A mezzogiorno, non la sera: è il ritmo locale."><b>La Vermutería</b> and <b>Café de Levante</b> build their whole thing around house vermouth and cold tapas. Midday, not evening, that is the local rhythm.</p>
         </div>
       </div>
@@ -818,7 +928,7 @@
   </section>
 
   <!-- ============ CULTURE ============ -->
-  <section class="page" id="culture" hidden>
+  <section class="page" id="culture" tabindex="-1" hidden>
     <div class="azulejo"></div>
     <div class="page-head">
       <p class="kicker">🎭 History &amp; culture</p>
@@ -884,7 +994,7 @@
   </section>
 
   <!-- ============ PRACTICAL ============ -->
-  <section class="page" id="practical" hidden>
+  <section class="page" id="practical" tabindex="-1" hidden>
     <div class="azulejo"></div>
     <div class="page-head">
       <p class="kicker">✅ Before you go</p>
@@ -906,7 +1016,7 @@
   </section>
 
   <!-- ============ GROCERIES ============ -->
-  <section class="page" id="groceries" hidden>
+  <section class="page" id="groceries" tabindex="-1" hidden>
     <div class="azulejo"></div>
     <div class="page-head">
       <p class="kicker">🛒 Groceries</p>
@@ -1087,141 +1197,391 @@
 </div>
 
 <script>
+/* ---------- 1. sticky bar: measure it, so nothing ever sits under it ---------- */
+(function(){
+  var bar = document.getElementById('countdownBar');
+  function measure(){
+    document.documentElement.style.setProperty('--stick', (bar ? bar.offsetHeight : 0) + 'px');
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('orientationchange', measure);
+  if(window.ResizeObserver && bar){ new ResizeObserver(measure).observe(bar); }
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(measure).catch(function(){}); }
+  window.__measureStick = measure;
+})();
+
+/* ---------- 1b. reading progress along the bottom of the bar ---------- */
+(function(){
+  var el = document.getElementById('cdProgress');
+  if(!el) return;
+  var queued = false;
+  function paint(){
+    queued = false;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 40 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    el.style.width = pct.toFixed(2) + '%';
+  }
+  function onScroll(){
+    if(queued) return;
+    queued = true;
+    requestAnimationFrame(paint);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  window.__paintProgress = onScroll;
+  paint();
+})();
+
+/* ---------- 1c. Google Maps links on every place ----------
+   Keyed on the English name, tagged once now while the DOM is still English,
+   so the links survive switching language back and forth. */
+(function(){
+  var PLACES = {
+    /* sport */
+    'El Palmar':'Playa de El Palmar, Vejer de la Frontera, Cádiz, Spain',
+    'Tarifa kite':'Playa de Los Lances, Tarifa, Cádiz, Spain',
+    'Calas de Roche':'Calas de Roche, Conil de la Frontera, Cádiz, Spain',
+    'Castilnovo':'Playa de Castilnovo, Conil de la Frontera, Cádiz, Spain',
+    'Barbate cliff walk':'Sendero del Acantilado, Barbate, Cádiz, Spain',
+    'Grazalema':'Parque Natural Sierra de Grazalema, Cádiz, Spain',
+    'La Casa del Yoga':'La Casa del Yoga, Calle Laguna 16, Conil de la Frontera, Cádiz, Spain',
+    'Yoga with Rhona':'Yoga with Rhona, Conil de la Frontera, Cádiz, Spain',
+    'Escuela de Surf Conil':'Escuela de Surf Conil, Conil de la Frontera, Cádiz, Spain',
+    /* food */
+    'Francisco La Fontanilla':'Francisco La Fontanilla, Calle El Roqueo, Conil de la Frontera, Cádiz, Spain',
+    'Restaurante La Fontanilla':'Restaurante La Fontanilla, Playa de la Fontanilla, Conil de la Frontera, Cádiz, Spain',
+    'Feduchy Playa & Feduchy Conil':'Feduchy, Conil de la Frontera, Cádiz, Spain',
+    'Séptimo Arte':'Séptimo Arte, Calle San Sebastián, Conil de la Frontera, Cádiz, Spain',
+    'Los Hermanitos':'Los Hermanitos, Calle Román Ruiz, Conil de la Frontera, Cádiz, Spain',
+    'Cooking Almadraba':'Cooking Almadraba, Plaza Blas Infante, Conil de la Frontera, Cádiz, Spain',
+    'Blanco y Verde':'Blanco y Verde, Calle Rosa de los Vientos 14, Conil de la Frontera, Cádiz, Spain',
+    'Bar Los Hermanos':'Bar Los Hermanos, Calle la Virgen 2, Conil de la Frontera, Cádiz, Spain',
+    'El Muro':'Restaurante El Muro, Vejer de la Frontera, Cádiz, Spain',
+    'El Jardín del Califa':'El Jardín del Califa, Plaza de España, Vejer de la Frontera, Cádiz, Spain',
+    'Hormaza 19':'Hormaza 19, Chiclana de la Frontera, Cádiz, Spain',
+    'Almanaque':'Almanaque Casa de Comidas, Cádiz, Spain',
+    'Código de Barra':'Código de Barra, Cádiz, Spain',
+    'Tohqa':'Tohqa, El Puerto de Santa María, Cádiz, Spain',
+    'La Carboná':'La Carboná, Jerez de la Frontera, Cádiz, Spain',
+    'Casa Bigote':'Casa Bigote, Bajo de Guía, Sanlúcar de Barrameda, Cádiz, Spain',
+    /* aperitivo */
+    'Fontanilla sunset':'Playa de la Fontanilla, Conil de la Frontera, Cádiz, Spain',
+    'Oasis Playa':'Oasis Playa, Playa de la Fontanilla, Conil de la Frontera, Cádiz, Spain',
+    'La Tertulia':'La Tertulia, Calle General Gabino Aranda 12, Conil de la Frontera, Cádiz, Spain',
+    'Palo Palo':'Palo Palo, Plaza de España, Conil de la Frontera, Cádiz, Spain',
+    'El Carruaje':'El Carruaje, Calle Cádiz 4, Conil de la Frontera, Cádiz, Spain',
+    'El Duende':'El Duende, Calle José Tomás Borrego, Conil de la Frontera, Cádiz, Spain',
+    'La Caleta & San Juan de Dios':'Playa de La Caleta, Cádiz, Spain',
+    'Tabanco El Pasaje':'Tabanco El Pasaje, Jerez de la Frontera, Cádiz, Spain',
+    'Tabanco Las Banderillas':'Tabanco Las Banderillas, Jerez de la Frontera, Cádiz, Spain',
+    'El Guitarrón de San Pedro':'El Guitarrón de San Pedro, Jerez de la Frontera, Cádiz, Spain',
+    /* villages */
+    'Conil old town':'Plaza de España, Conil de la Frontera, Cádiz, Spain',
+    'Vejer de la Frontera':'Vejer de la Frontera, Cádiz, Spain',
+    'Los Caños de Meca':'Los Caños de Meca, Barbate, Cádiz, Spain',
+    'Cádiz old town':'Casco Antiguo, Cádiz, Spain',
+    'Medina Sidonia':'Medina Sidonia, Cádiz, Spain',
+    'Bolonia & Baelo Claudia':'Conjunto Arqueológico Baelo Claudia, Tarifa, Cádiz, Spain',
+    'El Puerto de Santa María':'El Puerto de Santa María, Cádiz, Spain',
+    'Sanlúcar de Barrameda':'Sanlúcar de Barrameda, Cádiz, Spain',
+    'Grazalema & Zahara':'Grazalema, Cádiz, Spain',
+    'Setenil de las Bodegas':'Setenil de las Bodegas, Cádiz, Spain',
+    /* sherry */
+    'Lustau':'Bodegas Lustau, Jerez de la Frontera, Cádiz, Spain',
+    'Gutiérrez Colosía':'Bodegas Gutiérrez Colosía, El Puerto de Santa María, Cádiz, Spain',
+    'Bodegas Tradición':'Bodegas Tradición, Jerez de la Frontera, Cádiz, Spain',
+    'Tío Pepe, González Byass':'Bodegas Tío Pepe González Byass, Jerez de la Frontera, Cádiz, Spain',
+    'Barbadillo':'Bodegas Barbadillo, Sanlúcar de Barrameda, Cádiz, Spain',
+    'Vermut in Cádiz':'La Vermutería, Cádiz, Spain'
+  };
+
+  /* leading text of a heading, i.e. everything before the first <span> */
+  function leadText(el){
+    var out = '';
+    for(var i=0;i<el.childNodes.length;i++){
+      var n = el.childNodes[i];
+      if(n.nodeType === 1) break;
+      if(n.nodeType === 3) out += n.nodeValue;
+    }
+    return out.trim();
+  }
+
+  /* tag the cards now, while the page is still in English */
+  document.querySelectorAll('.card h4').forEach(function(h){
+    var q = PLACES[leadText(h)];
+    if(q) h.setAttribute('data-place', q);
+  });
+  /* the fish market for the 31st, which lives in a list rather than a card */
+  var mkt = document.querySelector('#practical ul.plain li:nth-child(3)');
+  if(mkt) mkt.setAttribute('data-place','Mercado de Abastos, Calle Catadores, Conil de la Frontera, Cádiz, Spain');
+
+  function inject(){
+    document.querySelectorAll('[data-place]').forEach(function(el){
+      if(el.querySelector('.maplink')) return;          /* already has one */
+      var a = document.createElement('a');
+      a.className = 'maplink';
+      a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(el.getAttribute('data-place'));
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Maps';
+      a.setAttribute('aria-label', 'Open in Google Maps');
+      el.appendChild(a);
+    });
+  }
+  window.__injectMaps = inject;
+})();
+
+/* ---------- 2. routing ---------- */
+(function(){
   var pages = document.querySelectorAll('.page');
   var backBtn = document.getElementById('backBtn');
+  var baseTitle = 'Conil & Cádiz, New Year 2026';
+  var first = true;
+
   function route(){
-    var hash = location.hash.replace('#','') || 'home';
-    var found = false;
-    pages.forEach(function(p){
-      var match = p.id === hash;
-      p.hidden = !match;
-      if(match) found = true;
-    });
-    if(!found){ document.getElementById('home').hidden = false; hash = 'home'; }
-    backBtn.style.display = (hash === 'home') ? 'none' : '';
+    var hash = (location.hash || '').replace('#','') || 'home';
+    var target = document.getElementById(hash);
+    if(!target || !target.classList.contains('page')){ hash = 'home'; target = document.getElementById('home'); }
+
+    pages.forEach(function(p){ p.hidden = (p !== target); });
+    backBtn.hidden = (hash === 'home');
+
+    var head = target.querySelector('h1, .page-head h2');
+    document.title = (hash === 'home' || !head) ? baseTitle : head.textContent.trim() + ' · ' + baseTitle;
+
+    /* jump to the top, and again on the next frame so a late
+       fragment scroll can't leave us halfway down the new page */
     window.scrollTo(0,0);
+    requestAnimationFrame(function(){ window.scrollTo(0,0); });
+
+    /* send keyboard focus into the page we just opened */
+    if(!first){ try { target.focus({preventScroll:true}); } catch(e){ target.focus(); } }
+    first = false;
+    if(window.__measureStick) window.__measureStick();
+    if(window.__paintProgress) window.__paintProgress();
   }
+
+  backBtn.addEventListener('click', function(){
+    if(location.hash && location.hash !== '#'){ location.hash = ''; } else { route(); }
+  });
   window.addEventListener('hashchange', route);
   route();
-</script>
+})();
 
-<script>
-  // ---------- theme toggle (dark / light) ----------
-  (function(){
-    var root = document.documentElement;
-    var btn = document.getElementById('themeToggle');
-    var stored = null;
-    try { stored = localStorage.getItem('lb-theme'); } catch(e){}
-    var current = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+/* ---------- 3. theme toggle (dark / light) ---------- */
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var stored = null;
+  try { stored = localStorage.getItem('lb-theme'); } catch(e){}
+  var current = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-    function apply(theme){
-      current = theme;
-      root.setAttribute('data-theme', theme);
-      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-    }
-    apply(current);
+  function apply(theme){
+    current = theme;
+    root.setAttribute('data-theme', theme);
+    btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  }
+  apply(current);
 
-    btn.addEventListener('click', function(){
-      apply(current === 'dark' ? 'light' : 'dark');
-      try { localStorage.setItem('lb-theme', current); } catch(e){}
-    });
-  })();
+  btn.addEventListener('click', function(){
+    apply(current === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('lb-theme', current); } catch(e){}
+  });
+})();
 
-  // ---------- language toggle (EN / IT) ----------
-  (function(){
-    var root = document.documentElement;
-    var btn = document.getElementById('langToggle');
-    var nodes = document.querySelectorAll('[data-it]');
-    var stored = null;
-    try { stored = localStorage.getItem('lb-lang'); } catch(e){}
-    var current = stored || 'en';
+/* ---------- 4. language toggle (EN / IT) ---------- */
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('langToggle');
+  var current = 'en';
+  try { current = localStorage.getItem('lb-lang') || 'en'; } catch(e){}
 
-    // capture the original English markup once, before any swap
-    nodes.forEach(function(el){
+  function register(scope){
+    (scope || document).querySelectorAll('[data-it]').forEach(function(el){
       if(!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
     });
+  }
 
-    function apply(lang){
-      current = lang;
-      nodes.forEach(function(el){
-        el.innerHTML = lang === 'it' ? el.getAttribute('data-it') : el.getAttribute('data-en');
-      });
-      root.setAttribute('lang', lang);
-      btn.textContent = lang === 'it' ? '🇬🇧' : '🇮🇹';
-    }
-    apply(current);
-
-    btn.addEventListener('click', function(){
-      apply(current === 'it' ? 'en' : 'it');
-      try { localStorage.setItem('lb-lang', current); } catch(e){}
+  function apply(lang){
+    current = lang;
+    document.querySelectorAll('[data-it]').forEach(function(el){
+      var next = lang === 'it' ? el.getAttribute('data-it') : el.getAttribute('data-en');
+      if(next !== null && el.innerHTML !== next) el.innerHTML = next;
     });
-  })();
-</script>
+    root.setAttribute('lang', lang);
+    btn.textContent = lang === 'it' ? '🇬🇧' : '🇮🇹';
+    btn.setAttribute('aria-pressed', lang === 'it' ? 'true' : 'false');
+    if(window.__injectMaps) window.__injectMaps();   /* swapping innerHTML drops them, so put them back */
+    if(window.__measureStick) window.__measureStick();
+  }
 
-<script>
-  (function(){
-    // 2027-01-01T00:00:00 in Sevilla/Madrid time = 2026-12-31T23:00:00 UTC (CET, UTC+1, no DST in January)
-    var target = new Date("2026-12-31T23:00:00Z").getTime();
-    var elD = document.getElementById('cdD');
-    var elH = document.getElementById('cdH');
-    var elM = document.getElementById('cdM');
-    var elS = document.getElementById('cdS');
-    var inner = document.getElementById('cdInner');
-    var timer = null;
-    var fired = false;
+  register();
+  apply(current);
 
-    function pad(n){ n = Math.max(0,n); return n < 10 ? '0'+n : ''+n; }
+  btn.addEventListener('click', function(){
+    apply(current === 'it' ? 'en' : 'it');
+    try { localStorage.setItem('lb-lang', current); } catch(e){}
+  });
 
-    function launchConfetti(){
-      var colors = ['#e2481b','#0e8f92','#f2a71e','#e0417c','#c9860f'];
-      var layer = document.createElement('div');
-      layer.className = 'confetti-layer';
-      document.body.appendChild(layer);
-      for(var i=0;i<130;i++){
-        var p = document.createElement('span');
-        p.className = 'confetti-piece';
-        p.style.left = (Math.random()*100)+'vw';
-        p.style.background = colors[Math.floor(Math.random()*colors.length)];
-        var dur = 2.4 + Math.random()*2.6;
-        p.style.animationDuration = dur+'s';
-        p.style.animationDelay = (Math.random()*0.7)+'s';
-        var size = (6+Math.random()*7)+'px';
-        p.style.width = size; p.style.height = size;
-        layer.appendChild(p);
-      }
-      setTimeout(function(){ layer.remove(); }, 6500);
+  /* so late-inserted bilingual bits (countdown message, tick bar) pick up the current language */
+  window.__refreshLang = function(scope){ register(scope); apply(current); };
+  window.__lang = function(){ return current; };
+})();
+
+/* maps links go on after the language pass has captured the clean English markup */
+if(window.__injectMaps) window.__injectMaps();
+
+/* ---------- 5. tick the shopping list off, saved on this device ---------- */
+(function(){
+  var lists = document.querySelectorAll('#groceries .checklist');
+  if(!lists.length) return;
+
+  var KEY = 'lb-ticked';
+  var ticked = {};
+  try { ticked = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ ticked = {}; }
+
+  var items = [];
+  lists.forEach(function(list, li){
+    Array.prototype.forEach.call(list.children, function(el, ii){
+      if(el.tagName !== 'LI') return;
+      var key = li + ':' + ii;
+      el.dataset.key = key;
+      el.setAttribute('role','checkbox');
+      el.setAttribute('tabindex','0');
+      items.push(el);
+      if(ticked[key]) el.classList.add('done');
+      el.setAttribute('aria-checked', el.classList.contains('done') ? 'true' : 'false');
+    });
+  });
+
+  var bar = document.createElement('div');
+  bar.className = 'tick-bar';
+  var count = document.createElement('span');
+  var reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'tick-reset';
+  bar.appendChild(count);
+  bar.appendChild(reset);
+  var firstGroup = document.querySelector('#groceries .content .note');
+  if(firstGroup && firstGroup.parentNode) firstGroup.parentNode.insertBefore(bar, firstGroup.nextSibling);
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(ticked)); } catch(e){}
+  }
+
+  function paint(){
+    var done = items.filter(function(el){ return el.classList.contains('done'); }).length;
+    var it = window.__lang && window.__lang() === 'it';
+    count.textContent = it
+      ? (done + ' di ' + items.length + ' nel carrello')
+      : (done + ' of ' + items.length + ' in the trolley');
+    count.setAttribute('data-it', done + ' di ' + items.length + ' nel carrello');
+    count.setAttribute('data-en', done + ' of ' + items.length + ' in the trolley');
+    reset.textContent = it ? 'Azzera' : 'Reset';
+    reset.setAttribute('data-it', 'Azzera');
+    reset.setAttribute('data-en', 'Reset');
+  }
+
+  function toggle(el){
+    var on = el.classList.toggle('done');
+    el.setAttribute('aria-checked', on ? 'true' : 'false');
+    if(on){ ticked[el.dataset.key] = 1; } else { delete ticked[el.dataset.key]; }
+    save();
+    paint();
+  }
+
+  lists.forEach(function(list){
+    list.addEventListener('click', function(ev){
+      var el = ev.target.closest ? ev.target.closest('li') : null;
+      if(el && el.parentNode === list) toggle(el);
+    });
+    list.addEventListener('keydown', function(ev){
+      if(ev.key !== ' ' && ev.key !== 'Enter') return;
+      var el = ev.target.closest ? ev.target.closest('li') : null;
+      if(el && el.parentNode === list){ ev.preventDefault(); toggle(el); }
+    });
+  });
+
+  reset.addEventListener('click', function(){
+    items.forEach(function(el){ el.classList.remove('done'); el.setAttribute('aria-checked','false'); });
+    ticked = {};
+    save();
+    paint();
+  });
+
+  paint();
+})();
+
+/* ---------- 6. countdown to midnight in Spain ---------- */
+(function(){
+  // 2027-01-01T00:00:00 in Sevilla/Madrid time = 2026-12-31T23:00:00 UTC (CET, UTC+1, no DST in January)
+  var target = new Date("2026-12-31T23:00:00Z").getTime();
+  var elD = document.getElementById('cdD');
+  var elH = document.getElementById('cdH');
+  var elM = document.getElementById('cdM');
+  var elS = document.getElementById('cdS');
+  var inner = document.getElementById('cdInner');
+  var timer = null;
+  var fired = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pad(n){ n = Math.max(0,n); return n < 10 ? '0'+n : ''+n; }
+
+  function launchConfetti(){
+    if(reduce) return;
+    var colors = ['#e2481b','#0e8f92','#f2a71e','#e0417c','#c9860f'];
+    var layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    document.body.appendChild(layer);
+    for(var i=0;i<130;i++){
+      var p = document.createElement('span');
+      p.className = 'confetti-piece';
+      p.style.left = (Math.random()*100)+'vw';
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      var dur = 2.4 + Math.random()*2.6;
+      p.style.animationDuration = dur+'s';
+      p.style.animationDelay = (Math.random()*0.7)+'s';
+      var size = (6+Math.random()*7)+'px';
+      p.style.width = size; p.style.height = size;
+      layer.appendChild(p);
     }
+    setTimeout(function(){ layer.remove(); }, 6500);
+  }
 
-    function celebrate(fireConfetti){
-      inner.innerHTML = '<span class="cd-done">🎉 ¡Feliz Año Nuevo! Happy New Year! 🎉</span>';
-      if(fireConfetti && !fired){ fired = true; launchConfetti(); }
-    }
+  function celebrate(fireConfetti){
+    inner.innerHTML = '<span class="cd-done" data-it="🎉 ¡Feliz Año Nuevo! Buon anno! 🎉">🎉 ¡Feliz Año Nuevo! Happy New Year! 🎉</span>';
+    if(window.__refreshLang) window.__refreshLang(inner);
+    if(window.__measureStick) window.__measureStick();
+    if(fireConfetti && !fired){ fired = true; launchConfetti(); }
+  }
 
-    function tick(){
-      var diff = target - Date.now();
-      if(diff <= 0){
-        if(timer) clearInterval(timer);
-        celebrate(true);
-        return;
-      }
-      var totalSec = Math.floor(diff/1000);
-      var days = Math.floor(totalSec/86400);
-      var hours = Math.floor((totalSec%86400)/3600);
-      var mins = Math.floor((totalSec%3600)/60);
-      var secs = totalSec%60;
-      elD.textContent = days;
-      elH.textContent = pad(hours);
-      elM.textContent = pad(mins);
-      elS.textContent = pad(secs);
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      if(timer) clearInterval(timer);
+      celebrate(true);
+      return;
     }
+    var totalSec = Math.floor(diff/1000);
+    var days = Math.floor(totalSec/86400);
+    var hours = Math.floor((totalSec%86400)/3600);
+    var mins = Math.floor((totalSec%3600)/60);
+    var secs = totalSec%60;
+    elD.textContent = days;
+    elH.textContent = pad(hours);
+    elM.textContent = pad(mins);
+    elS.textContent = pad(secs);
+  }
 
-    if(target - Date.now() <= 0){
-      celebrate(false);
-    } else {
-      tick();
-      timer = setInterval(tick, 1000);
-    }
-  })();
+  if(target - Date.now() <= 0){
+    celebrate(false);
+  } else {
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+})();
 </script>
 
 </body>
